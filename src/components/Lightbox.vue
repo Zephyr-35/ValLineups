@@ -172,7 +172,7 @@ onBeforeUnmount(() => {
 <template>
   <Teleport to="body">
     <div
-      class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/92 p-4"
+      class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[rgba(6,8,12,0.96)] p-4"
       @click.self="emit('close')"
     >
       <button
@@ -194,7 +194,7 @@ onBeforeUnmount(() => {
 
       <div
         ref="stage"
-        class="relative flex h-full w-full touch-none select-none items-center justify-center overflow-hidden"
+        class="relative flex min-h-0 w-full flex-1 touch-none select-none items-center justify-center overflow-hidden"
         :class="zoomed ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'"
         @click="onStageClick"
         @wheel="onWheel"
@@ -220,7 +220,7 @@ onBeforeUnmount(() => {
         />
       </div>
 
-      <div class="mt-3 flex items-center gap-3 text-sm text-valtext">
+      <div class="mt-3 flex shrink-0 items-center gap-3 text-sm text-valtext">
         <span class="font-medium">{{ current?.title }}</span>
         <span v-if="images.length > 1" class="text-valmuted">{{ idx + 1 }} / {{ images.length }}</span>
         <span class="text-valmuted">·</span>
