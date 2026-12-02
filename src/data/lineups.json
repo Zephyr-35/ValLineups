@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T11:22:13+08:00",
+  "updatedAt": "2026-12-02T12:01:45+08:00",
   "maps": [
     {
       "id": "reczz28gUk6fxcOV",
@@ -113,18 +113,11 @@
       "mapId": "reczz28gUk6fxcOV",
       "mapIds": [
         "reczz28gUk6fxcOV",
-        "reczz28gUk6fxskL",
         "reczz28gUk6fze2d",
         "reczz28gUk6fy7iF",
-        "reczz28gUk6fwueA",
-        "reczz28gUk6fxf39",
         "reczz28gVteN9t4h",
-        "reczz28gVteN9gAk",
-        "reczz28gVteNAd9p",
         "reczz28gVteNA9Zp",
-        "reczz28gVteN8GXM",
-        "reczz28gVteN9awO",
-        "reczz28gVteN9kyE"
+        "reczz28gVteN8GXM"
       ],
       "role": "先锋",
       "coverImage": "/images/reczz28gWUrtcaWz_agent.webp",
@@ -133,19 +126,11 @@
     {
       "id": "reczz28gWUrtbhMY",
       "name": "黑梦",
-      "mapId": "reczz28gUk6fxcOV",
+      "mapId": "reczz28gUk6fxskL",
       "mapIds": [
-        "reczz28gUk6fxcOV",
         "reczz28gUk6fxskL",
-        "reczz28gUk6fze2d",
-        "reczz28gUk6fy7iF",
         "reczz28gUk6fwueA",
-        "reczz28gUk6fxf39",
-        "reczz28gVteN9t4h",
-        "reczz28gVteN9gAk",
         "reczz28gVteNAd9p",
-        "reczz28gVteNA9Zp",
-        "reczz28gVteN8GXM",
         "reczz28gVteN9awO",
         "reczz28gVteN9kyE"
       ],
@@ -202,21 +187,10 @@
     {
       "id": "reczz28gWUrtcZl5",
       "name": "斯凯",
-      "mapId": "reczz28gUk6fxcOV",
+      "mapId": "reczz28gUk6fxskL",
       "mapIds": [
-        "reczz28gUk6fxcOV",
         "reczz28gUk6fxskL",
-        "reczz28gUk6fze2d",
-        "reczz28gUk6fy7iF",
-        "reczz28gUk6fwueA",
-        "reczz28gUk6fxf39",
-        "reczz28gVteN9t4h",
-        "reczz28gVteN9gAk",
-        "reczz28gVteNAd9p",
-        "reczz28gVteNA9Zp",
-        "reczz28gVteN8GXM",
-        "reczz28gVteN9awO",
-        "reczz28gVteN9kyE"
+        "reczz28gUk6fxf39"
       ],
       "role": "先锋",
       "coverImage": "/images/reczz28gWUrtcZl5_agent.webp",
