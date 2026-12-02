@@ -9,12 +9,12 @@
     { "id": "reczz28gUk6fxf39", "name": "霓虹町", "enName": "Split", "coverImage": null }
   ],
   "agents": [
-    { "id": "reczz28gUkGlKGnx", "name": "蟰蛇", "mapId": "reczz28gUk6fxcOV", "role": "控场", "coverImage": null },
+    { "id": "reczz28gUkGlKGnx", "name": "蝰蛇", "mapId": "reczz28gUk6fxcOV", "role": "控场", "coverImage": null },
     { "id": "reczz28gUkGlJIw5", "name": "捷风", "mapId": "reczz28gUk6fxskL", "role": "决斗者", "coverImage": null },
     { "id": "reczz28gUkGlHSyP", "name": "蕾娜", "mapId": "reczz28gUk6fze2d", "role": "决斗者", "coverImage": null },
     { "id": "reczz28gUkGlJUF5", "name": "贤者", "mapId": "reczz28gUk6fxcOV", "role": "哨卫", "coverImage": null },
     { "id": "reczz28gUkGlKonX", "name": "奇乐", "mapId": "reczz28gUk6fy7iF", "role": "哨卫", "coverImage": null },
-    { "id": "reczz28gUkGlHNjK", "name": "猎舵", "mapId": "reczz28gUk6fwueA", "role": "先锋", "coverImage": null },
+    { "id": "reczz28gUkGlHNjK", "name": "猎枭", "mapId": "reczz28gUk6fwueA", "role": "先锋", "coverImage": null },
     { "id": "reczz28gUkGlH9PH", "name": "斯凯", "mapId": "reczz28gUk6fze2d", "role": "先锋", "coverImage": null },
     { "id": "reczz28gUkGlK71r", "name": "幽影", "mapId": "reczz28gUk6fxf39", "role": "控场", "coverImage": null }
   ],
@@ -41,7 +41,7 @@
       "effectImage": null, "stanceImage": null, "aimImage": null,
       "stanceNote": "站在B长入口处，身体正对窗口，脚踩地面标记砖。",
       "aimNote": "准星压到窗框上沿外侧，避开红色警示牌，直接施放不需要跳跃。",
-      "note": "用于封堆B点防守视野。"
+      "note": "用于封堵B点防守视野。"
     },
     {
       "id": "reczz28gUkdWIPNa", "name": "源工重镇 A点短管云烟", "mapId": "reczz28gUk6fxskL", "agentId": "reczz28gUkGlJIw5",
@@ -88,11 +88,11 @@
       "side": "进攻", "skill": "侦测箭",
       "effectImage": null, "stanceImage": null, "aimImage": null,
       "stanceNote": "站在A点入口外侧石柱后，身体侧向目标方向。",
-      "aimNote": "准星对准门楅上方第二块砖，满蓄力后跳投。",
+      "aimNote": "准星对准门楣上方第二块砖，满蓄力后跳投。",
       "note": "蓄力满格才能覆盖包点。"
     },
     {
-      "id": "reczz28gUkdWGFEt", "name": "嶌虹町 A点中路暗影步", "mapId": "reczz28gUk6fxf39", "agentId": "reczz28gUkGlK71r",
+      "id": "reczz28gUkdWGFEt", "name": "霓虹町 A点中路暗影步", "mapId": "reczz28gUk6fxf39", "agentId": "reczz28gUkGlK71r",
       "side": "进攻", "skill": "暗影步",
       "effectImage": null, "stanceImage": null, "aimImage": null,
       "stanceNote": "站在中路楼梯口，贴住护栏，确保退路畅通。",
