@@ -3,6 +3,7 @@ import { imageUrl } from '../data'
 
 defineProps({
   maps: { type: Array, default: () => [] },
+  // 仅在首页开启：当前赛季地图右上角显示徽章
   showSeasonBadge: { type: Boolean, default: false }
 })
 const emit = defineEmits(['select'])
