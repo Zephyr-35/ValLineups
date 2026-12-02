@@ -18,7 +18,8 @@ export function pointById(id) {
   return points.find((p) => p.id === id)
 }
 export function agentsByMap(mapId) {
-  return agents.filter((a) => a.mapId === mapId)
+  // 英雄可关联多张地图：优先用 mapIds，旧数据只有 mapId 时仍按单地图匹配
+  return agents.filter((a) => (Array.isArray(a.mapIds) && a.mapIds.length ? a.mapIds.includes(mapId) : a.mapId === mapId))
 }
 export function pointsByMapAgent(mapId, agentId) {
   return points.filter((p) => p.mapId === mapId && p.agentId === agentId)

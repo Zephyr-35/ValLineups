@@ -166,6 +166,7 @@ function getRows(tableId, label) {
 
 // ---------- 字段取值辅助 ----------
 const firstLinkId = (v) => (Array.isArray(v) && v[0]?.id ? v[0].id : null)
+const allLinkIds = (v) => (Array.isArray(v) ? v.map((x) => x?.id).filter(Boolean) : [])
 const firstSelect = (v) => (Array.isArray(v) && v[0] ? String(v[0]) : null)
 const attachToken = (v) => (Array.isArray(v) && v[0]?.file_token ? v[0].file_token : null)
 const attachName = (v) => (Array.isArray(v) && v[0]?.name ? String(v[0].name) : '')
@@ -268,13 +269,17 @@ const maps = mapRows.map((r) => ({
   coverImage: queueImage(r, '封面图', 'map', r.record_id, T_MAP)
 }))
 
-const agents = heroRows.map((r) => ({
-  id: r.record_id,
-  name: r['英雄名称'] || '',
-  mapId: firstLinkId(r['关联地图']),
-  role: firstSelect(r['定位']),
-  coverImage: queueImage(r, '头像', 'agent', r.record_id, T_HERO)
-}))
+const agents = heroRows.map((r) => {
+  const mapIds = allLinkIds(r['关联地图'])
+  return {
+    id: r.record_id,
+    name: r['英雄名称'] || '',
+    mapId: mapIds[0] || null, // 兼容旧字段：第一个关联地图
+    mapIds, // 该英雄可用的全部地图（飞书「关联地图」多选）
+    role: firstSelect(r['定位']),
+    coverImage: queueImage(r, '头像', 'agent', r.record_id, T_HERO)
+  }
+})
 
 const points = []
 const skipped = []

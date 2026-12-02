@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T11:19:08+08:00",
+  "updatedAt": "2026-12-02T11:22:13+08:00",
   "maps": [
     {
       "id": "reczz28gUk6fxcOV",
@@ -111,6 +111,21 @@
       "id": "reczz28gWUrtcaWz",
       "name": "猎枭",
       "mapId": "reczz28gUk6fxcOV",
+      "mapIds": [
+        "reczz28gUk6fxcOV",
+        "reczz28gUk6fxskL",
+        "reczz28gUk6fze2d",
+        "reczz28gUk6fy7iF",
+        "reczz28gUk6fwueA",
+        "reczz28gUk6fxf39",
+        "reczz28gVteN9t4h",
+        "reczz28gVteN9gAk",
+        "reczz28gVteNAd9p",
+        "reczz28gVteNA9Zp",
+        "reczz28gVteN8GXM",
+        "reczz28gVteN9awO",
+        "reczz28gVteN9kyE"
+      ],
       "role": "先锋",
       "coverImage": "/images/reczz28gWUrtcaWz_agent.webp",
       "coverThumb": "/images/reczz28gWUrtcaWz_agent_thumb.webp"
@@ -119,6 +134,21 @@
       "id": "reczz28gWUrtbhMY",
       "name": "黑梦",
       "mapId": "reczz28gUk6fxcOV",
+      "mapIds": [
+        "reczz28gUk6fxcOV",
+        "reczz28gUk6fxskL",
+        "reczz28gUk6fze2d",
+        "reczz28gUk6fy7iF",
+        "reczz28gUk6fwueA",
+        "reczz28gUk6fxf39",
+        "reczz28gVteN9t4h",
+        "reczz28gVteN9gAk",
+        "reczz28gVteNAd9p",
+        "reczz28gVteNA9Zp",
+        "reczz28gVteN8GXM",
+        "reczz28gVteN9awO",
+        "reczz28gVteN9kyE"
+      ],
       "role": "先锋",
       "coverImage": "/images/reczz28gWUrtbhMY_agent.webp",
       "coverThumb": "/images/reczz28gWUrtbhMY_agent_thumb.webp"
@@ -127,6 +157,21 @@
       "id": "reczz28gWUrtbzy2",
       "name": "炼狱",
       "mapId": "reczz28gUk6fxcOV",
+      "mapIds": [
+        "reczz28gUk6fxcOV",
+        "reczz28gUk6fxskL",
+        "reczz28gUk6fze2d",
+        "reczz28gUk6fy7iF",
+        "reczz28gUk6fwueA",
+        "reczz28gUk6fxf39",
+        "reczz28gVteN9t4h",
+        "reczz28gVteN9gAk",
+        "reczz28gVteNAd9p",
+        "reczz28gVteNA9Zp",
+        "reczz28gVteN8GXM",
+        "reczz28gVteN9awO",
+        "reczz28gVteN9kyE"
+      ],
       "role": "控场",
       "coverImage": "/images/reczz28gWUrtbzy2_agent.webp",
       "coverThumb": "/images/reczz28gWUrtbzy2_agent_thumb.webp"
@@ -135,6 +180,21 @@
       "id": "reczz28gWUrtZXVF",
       "name": "零",
       "mapId": "reczz28gUk6fxcOV",
+      "mapIds": [
+        "reczz28gUk6fxcOV",
+        "reczz28gUk6fxskL",
+        "reczz28gUk6fze2d",
+        "reczz28gUk6fy7iF",
+        "reczz28gUk6fwueA",
+        "reczz28gUk6fxf39",
+        "reczz28gVteN9t4h",
+        "reczz28gVteN9gAk",
+        "reczz28gVteNAd9p",
+        "reczz28gVteNA9Zp",
+        "reczz28gVteN8GXM",
+        "reczz28gVteN9awO",
+        "reczz28gVteN9kyE"
+      ],
       "role": "哨卫",
       "coverImage": "/images/reczz28gWUrtZXVF_agent.webp",
       "coverThumb": "/images/reczz28gWUrtZXVF_agent_thumb.webp"
@@ -143,6 +203,21 @@
       "id": "reczz28gWUrtcZl5",
       "name": "斯凯",
       "mapId": "reczz28gUk6fxcOV",
+      "mapIds": [
+        "reczz28gUk6fxcOV",
+        "reczz28gUk6fxskL",
+        "reczz28gUk6fze2d",
+        "reczz28gUk6fy7iF",
+        "reczz28gUk6fwueA",
+        "reczz28gUk6fxf39",
+        "reczz28gVteN9t4h",
+        "reczz28gVteN9gAk",
+        "reczz28gVteNAd9p",
+        "reczz28gVteNA9Zp",
+        "reczz28gVteN8GXM",
+        "reczz28gVteN9awO",
+        "reczz28gVteN9kyE"
+      ],
       "role": "先锋",
       "coverImage": "/images/reczz28gWUrtcZl5_agent.webp",
       "coverThumb": "/images/reczz28gWUrtcZl5_agent_thumb.webp"
@@ -151,6 +226,21 @@
       "id": "reczz28gWUrtau5N",
       "name": "K/O",
       "mapId": "reczz28gUk6fxcOV",
+      "mapIds": [
+        "reczz28gUk6fxcOV",
+        "reczz28gUk6fxskL",
+        "reczz28gUk6fze2d",
+        "reczz28gUk6fy7iF",
+        "reczz28gUk6fwueA",
+        "reczz28gUk6fxf39",
+        "reczz28gVteN9t4h",
+        "reczz28gVteN9gAk",
+        "reczz28gVteNAd9p",
+        "reczz28gVteNA9Zp",
+        "reczz28gVteN8GXM",
+        "reczz28gVteN9awO",
+        "reczz28gVteN9kyE"
+      ],
       "role": "先锋",
       "coverImage": "/images/reczz28gWUrtau5N_agent.webp",
       "coverThumb": "/images/reczz28gWUrtau5N_agent_thumb.webp"
