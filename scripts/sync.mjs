@@ -330,7 +330,20 @@ const output = {
   points
 }
 
-writeFileSync(join(DATA_DIR, 'lineups.json'), JSON.stringify(output, null, 2) + '\n', 'utf8')
+const outPath = join(DATA_DIR, 'lineups.json')
+
+// 数据没变就沿用上次的 updatedAt，避免每次发布都产生一个"只有时间戳变化"的空提交
+if (existsSync(outPath)) {
+  try {
+    const prev = JSON.parse(readFileSync(outPath, 'utf8'))
+    const same =
+      JSON.stringify([prev.maps, prev.agents, prev.points]) ===
+      JSON.stringify([output.maps, output.agents, output.points])
+    if (same && prev.updatedAt) output.updatedAt = prev.updatedAt
+  } catch {}
+}
+
+writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8')
 
 // 生成/刷新缩略图，并把 coverThumb 写回数据（必须放在写 JSON 之后，否则会覆盖）
 try {
