@@ -336,10 +336,8 @@ const outPath = join(DATA_DIR, 'lineups.json')
 if (existsSync(outPath)) {
   try {
     const prev = JSON.parse(readFileSync(outPath, 'utf8'))
-    const same =
-      JSON.stringify([prev.maps, prev.agents, prev.points]) ===
-      JSON.stringify([output.maps, output.agents, output.points])
-    if (same && prev.updatedAt) output.updatedAt = prev.updatedAt
+    const norm = (o) => JSON.stringify([o.maps, o.agents, o.points], (k, v) => (k === 'coverThumb' ? undefined : v))
+    if (norm(prev) === norm(output) && prev.updatedAt) output.updatedAt = prev.updatedAt
   } catch {}
 }
 

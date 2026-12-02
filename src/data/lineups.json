@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T19:01:10+08:00",
+  "updatedAt": "2026-12-02T22:13:04+08:00",
   "maps": [
     {
       "id": "reczz28gUk6fxcOV",
@@ -206,5 +206,48 @@
       "coverThumb": "/images/reczz28gWUrtau5N_agent_thumb.webp"
     }
   ],
-  "points": []
+  "points": [
+    {
+      "id": "reczz28ghcad8lX2",
+      "name": "A点车位火",
+      "mapId": "reczz28gUk6fxskL",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": "进攻",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28ghcad8lX2_effect.webp",
+      "stanceImage": "/images/reczz28ghcad8lX2_stance.webp",
+      "aimImage": "/images/reczz28ghcad8lX2_aim.webp",
+      "stanceNote": "椅子上即可，能看见瞄点的角落均可，容错很高",
+      "aimNote": "准心瞄准的位置",
+      "note": "可听见滴包再放，速度很快"
+    },
+    {
+      "id": "reczz28ghulxZ7et",
+      "name": "A点车位火",
+      "mapId": "reczz28gUk6fxskL",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": "进攻",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28ghulxZ7et_effect.webp",
+      "stanceImage": "/images/reczz28ghulxZ7et_stance.webp",
+      "aimImage": "/images/reczz28ghulxZ7et_aim.webp",
+      "stanceNote": "抵住箱子",
+      "aimNote": "准心叶子尖，直接释放",
+      "note": "建议配合大招使用"
+    },
+    {
+      "id": "reczz28ghvSe68zi",
+      "name": "A点车位火",
+      "mapId": "reczz28gUk6fxskL",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": "进攻",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28ghvSe68zi_effect.webp",
+      "stanceImage": "/images/reczz28ghvSe68zi_stance.webp",
+      "aimImage": "/images/reczz28ghvSe68zi_aim.webp",
+      "stanceNote": "抵住角落",
+      "aimNote": "瞄准房顶向右一点，直接释放",
+      "note": "建议配合大招使用"
+    }
+  ]
 }
