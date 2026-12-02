@@ -1,0 +1,103 @@
+{
+  "updatedAt": "2026-12-02T09:53:02+08:00",
+  "maps": [
+    { "id": "reczz28gUk6fxcOV", "name": "亚海悬城", "enName": "Ascent", "coverImage": null },
+    { "id": "reczz28gUk6fxskL", "name": "源工重镇", "enName": "Bind", "coverImage": null },
+    { "id": "reczz28gUk6fze2d", "name": "隐世修所", "enName": "Haven", "coverImage": null },
+    { "id": "reczz28gUk6fy7iF", "name": "森寒冬港", "enName": "Icebox", "coverImage": null },
+    { "id": "reczz28gUk6fwueA", "name": "莲华古城", "enName": "Lotus", "coverImage": null },
+    { "id": "reczz28gUk6fxf39", "name": "霓虹町", "enName": "Split", "coverImage": null }
+  ],
+  "agents": [
+    { "id": "reczz28gUkGlKGnx", "name": "蟰蛇", "mapId": "reczz28gUk6fxcOV", "role": "控场", "coverImage": null },
+    { "id": "reczz28gUkGlJIw5", "name": "捷风", "mapId": "reczz28gUk6fxskL", "role": "决斗者", "coverImage": null },
+    { "id": "reczz28gUkGlHSyP", "name": "蕾娜", "mapId": "reczz28gUk6fze2d", "role": "决斗者", "coverImage": null },
+    { "id": "reczz28gUkGlJUF5", "name": "贤者", "mapId": "reczz28gUk6fxcOV", "role": "哨卫", "coverImage": null },
+    { "id": "reczz28gUkGlKonX", "name": "奇乐", "mapId": "reczz28gUk6fy7iF", "role": "哨卫", "coverImage": null },
+    { "id": "reczz28gUkGlHNjK", "name": "猎舵", "mapId": "reczz28gUk6fwueA", "role": "先锋", "coverImage": null },
+    { "id": "reczz28gUkGlH9PH", "name": "斯凯", "mapId": "reczz28gUk6fze2d", "role": "先锋", "coverImage": null },
+    { "id": "reczz28gUkGlK71r", "name": "幽影", "mapId": "reczz28gUk6fxf39", "role": "控场", "coverImage": null }
+  ],
+  "points": [
+    {
+      "id": "reczz28gUkdWFS2f", "name": "亚海悬城 A点进攻毒幕", "mapId": "reczz28gUk6fxcOV", "agentId": "reczz28gUkGlKGnx",
+      "side": "进攻", "skill": "毒幕",
+      "effectImage": null, "stanceImage": null, "aimImage": null,
+      "stanceNote": "站在A大出生点右侧墙角，后背贴住箱体，保证视野只覆盖A点方向。",
+      "aimNote": "准星抬高至天空与建筑交界处，对准屋顶边缘第二个缺口，原地投掷不跳投。",
+      "note": "成型后可完全封锁A点进攻路径。"
+    },
+    {
+      "id": "reczz28gUkdWFkNz", "name": "亚海悬城 A点防守蛇墙", "mapId": "reczz28gUk6fxcOV", "agentId": "reczz28gUkGlKGnx",
+      "side": "防守", "skill": "蛇墙",
+      "effectImage": null, "stanceImage": null, "aimImage": null,
+      "stanceNote": "站在A点平台内侧，贴住箱体侧面，只露半个身位。",
+      "aimNote": "准星压至地面线与左墙夹角，对准墙角凹槽，向前小步助跑后释放。",
+      "note": "拆包阶段可拖延约8秒。"
+    },
+    {
+      "id": "reczz28gUkdWFxJU", "name": "亚海悬城 B点进攻屏障法球", "mapId": "reczz28gUk6fxcOV", "agentId": "reczz28gUkGlJUF5",
+      "side": "进攻", "skill": "屏障法球",
+      "effectImage": null, "stanceImage": null, "aimImage": null,
+      "stanceNote": "站在B长入口处，身体正对窗口，脚踩地面标记砖。",
+      "aimNote": "准星压到窗框上沿外侧，避开红色警示牌，直接施放不需要跳跃。",
+      "note": "用于封堆B点防守视野。"
+    },
+    {
+      "id": "reczz28gUkdWIPNa", "name": "源工重镇 A点短管云烟", "mapId": "reczz28gUk6fxskL", "agentId": "reczz28gUkGlJIw5",
+      "side": "进攻", "skill": "云烟",
+      "effectImage": null, "stanceImage": null, "aimImage": null,
+      "stanceNote": "站在传送门左侧台阶，背贴墙面，视野只在A短方向。",
+      "aimNote": "准星对准远处塔顶右侧第一根横梁，投掷时向前跳跃。",
+      "note": "配合队友推进A短。"
+    },
+    {
+      "id": "reczz28gUkdWIZLp", "name": "源工重镇 B点防守上升气流", "mapId": "reczz28gUk6fxskL", "agentId": "reczz28gUkGlJIw5",
+      "side": "防守", "skill": "上升气流",
+      "effectImage": null, "stanceImage": null, "aimImage": null,
+      "stanceNote": "站在B点高台后方，靠住栏杆，起跳前先确认脚下无阻挡。",
+      "aimNote": "准星看向对面箱体顶部边缘，起跳后在最高点横向切视角。",
+      "note": "用于抢占高点观察B长。"
+    },
+    {
+      "id": "reczz28gUkdWFoqS", "name": "隐世修所 C点长道魅惑之眼", "mapId": "reczz28gUk6fze2d", "agentId": "reczz28gUkGlHSyP",
+      "side": "进攻", "skill": "魅惑之眼",
+      "effectImage": null, "stanceImage": null, "aimImage": null,
+      "stanceNote": "站在C长拐角处，贴住墙体内侧，避免被提前发现。",
+      "aimNote": "准星对准墙体上方的白色标记线，沿墙面斜抛。",
+      "note": "主要干扰C点防守方的准星。"
+    },
+    {
+      "id": "reczz28gUkdWIuyg", "name": "隐世修所 A点大厅引路之鹰", "mapId": "reczz28gUk6fze2d", "agentId": "reczz28gUkGlH9PH",
+      "side": "防守", "skill": "引路之鹰",
+      "effectImage": null, "stanceImage": null, "aimImage": null,
+      "stanceNote": "站在A点大厅侧门，身体半蹲贴墙，保持低暴露姿态。",
+      "aimNote": "准星瞄向大厅天花板吊灯左侧，横向飞行路径经过包点。",
+      "note": "开局侦察常用点位。"
+    },
+    {
+      "id": "reczz28gUkdWIczU", "name": "森寒冬港 B点防守封锁机器人", "mapId": "reczz28gUk6fy7iF", "agentId": "reczz28gUkGlKonX",
+      "side": "防守", "skill": "封锁机器人",
+      "effectImage": null, "stanceImage": null, "aimImage": null,
+      "stanceNote": "站在B点集装箱后方，脚踩管道阴影区，与掩体保持一人宽距离。",
+      "aimNote": "准星压到对面管道出口地面，贴地放置装置。",
+      "note": "用于拦截B点快速突入。"
+    },
+    {
+      "id": "reczz28gUkdWHIbv", "name": "莲华古城 A点进攻侦测箭", "mapId": "reczz28gUk6fwueA", "agentId": "reczz28gUkGlHNjK",
+      "side": "进攻", "skill": "侦测箭",
+      "effectImage": null, "stanceImage": null, "aimImage": null,
+      "stanceNote": "站在A点入口外侧石柱后，身体侧向目标方向。",
+      "aimNote": "准星对准门楅上方第二块砖，满蓄力后跳投。",
+      "note": "蓄力满格才能覆盖包点。"
+    },
+    {
+      "id": "reczz28gUkdWGFEt", "name": "嶌虹町 A点中路暗影步", "mapId": "reczz28gUk6fxf39", "agentId": "reczz28gUkGlK71r",
+      "side": "进攻", "skill": "暗影步",
+      "effectImage": null, "stanceImage": null, "aimImage": null,
+      "stanceNote": "站在中路楼梯口，贴住护栏，确保退路畅通。",
+      "aimNote": "准星看向A短入口上方的绿色标识，面向目标释放。",
+      "note": "配合烟幕可快速切入A点。"
+    }
+  ]
+}
