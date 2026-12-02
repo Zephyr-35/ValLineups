@@ -228,11 +228,34 @@ function onKey(e) {
           </button>
         </div>
       </div>
-      <div class="pointer-events-none absolute inset-x-0 bottom-0" aria-hidden="true">
-        <div class="mx-auto h-[2px] w-full max-w-content bg-white/5">
+      <!-- 分隔线兼进度：整条 1px 既是顶栏底边，也是位置度量。
+           已走部分亮起，交界处放一枚菱形游标（颜色跟随区域色）。
+           这样页面上只有一条线，不会被读成「加载进度条」。 -->
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0"
+        aria-hidden="true"
+        :style="{ '--marker': '6px' }"
+      >
+        <div class="relative mx-auto w-full max-w-content">
+          <div class="h-px w-full bg-white/12"></div>
           <div
-            class="h-full bg-valaccent/60 transition-[width] duration-300 ease-out"
-            :style="{ width: `${progressPct}%` }"
+            class="absolute inset-y-0 left-0"
+            :style="{
+              width: `max(0px, calc(${progressPct}% - 2px))`,
+              background: 'rgba(236,232,225,0.62)',
+              transition: 'width 250ms ease-out'
+            }"
+          ></div>
+          <div
+            class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45"
+            :style="{
+              left: `clamp(3px, calc(${progressPct}% - 2px), calc(100% - 6px))`,
+              width: 'var(--marker)',
+              height: 'var(--marker)',
+              background: `rgb(${areaRgbVal})`,
+              boxShadow: '0 0 0 1px rgba(15,25,35,0.85)',
+              transition: 'left 250ms ease-out'
+            }"
           ></div>
         </div>
       </div>
