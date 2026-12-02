@@ -23,6 +23,12 @@ const index = computed(() => siblings.value.findIndex((p) => p.id === props.poin
 const position = computed(() =>
   index.value >= 0 ? `${index.value + 1} / ${siblings.value.length}` : ''
 )
+// 顶栏底部细进度条：当前处于整组点位的第几档
+const progressPct = computed(() =>
+  index.value >= 0 && siblings.value.length
+    ? Math.round(((index.value + 1) / siblings.value.length) * 100)
+    : 0
+)
 const prevPoint = computed(() => (index.value > 0 ? siblings.value[index.value - 1] : null))
 const nextPoint = computed(() =>
   index.value >= 0 && index.value < siblings.value.length - 1
@@ -225,13 +231,21 @@ function onKey(e) {
           </button>
         </div>
       </div>
-      <div
-        class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/12 to-transparent"
-      ></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0" aria-hidden="true">
+        <div class="mx-auto h-[2px] w-full max-w-content bg-white/5">
+          <div
+            class="h-full bg-valaccent/60 transition-[width] duration-300 ease-out"
+            :style="{ width: `${progressPct}%` }"
+          ></div>
+        </div>
+      </div>
     </div>
 
-    <div ref="scroller" class="sheet-scroll min-h-0 flex-1 overflow-y-auto">
-      <div class="mx-auto w-full max-w-content px-4 pb-14 pt-5 sm:px-6">
+    <div ref="scroller" class="sheet-scroll sheet-in min-h-0 flex-1 overflow-y-auto">
+      <div
+        :key="point?.id || 'empty'"
+        class="point-fade mx-auto w-full max-w-content px-4 pb-14 pt-5 sm:px-6"
+      >
         <template v-if="point">
           <header class="mb-5">
             <div class="flex flex-wrap items-center gap-2">

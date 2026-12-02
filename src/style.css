@@ -63,7 +63,27 @@ img {
 }
 @media (prefers-reduced-motion: reduce) {
   .modal-overlay,
-  .modal-panel { animation: none; }
+  .modal-panel,
+  .sheet-in,
+  .point-fade { animation: none; }
+}
+
+/* 详情浮层：整块从下方轻微上浮进场 */
+@keyframes sheetIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sheet-in {
+  animation: sheetIn 0.26s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+/* 切换上一条 / 下一条时内容淡入，避免图片硬跳 */
+@keyframes pointFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.point-fade {
+  animation: pointFade 0.18s ease-out both;
 }
 
 /* 从详情浮层返回列表时，刚看过的那张卡打一次扩散光圈，方便定位 */
