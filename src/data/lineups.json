@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T22:13:04+08:00",
+  "updatedAt": "2026-12-02T23:03:26+08:00",
   "maps": [
     {
       "id": "reczz28gUk6fxcOV",
@@ -209,7 +209,7 @@
   "points": [
     {
       "id": "reczz28ghcad8lX2",
-      "name": "A点车位火",
+      "name": "A点车位火-约1.8秒-站A小",
       "mapId": "reczz28gUk6fxskL",
       "agentId": "reczz28gWUrtbzy2",
       "side": "进攻",
@@ -217,13 +217,13 @@
       "effectImage": "/images/reczz28ghcad8lX2_effect.webp",
       "stanceImage": "/images/reczz28ghcad8lX2_stance.webp",
       "aimImage": "/images/reczz28ghcad8lX2_aim.webp",
-      "stanceNote": "椅子上即可，能看见瞄点的角落均可，容错很高",
+      "stanceNote": "站在椅子上，能看见瞄点的位置均可，容错很高",
       "aimNote": "准心瞄准的位置",
       "note": "可听见滴包再放，速度很快"
     },
     {
       "id": "reczz28ghulxZ7et",
-      "name": "A点车位火",
+      "name": "A点车位火-约7.2秒-站A小",
       "mapId": "reczz28gUk6fxskL",
       "agentId": "reczz28gWUrtbzy2",
       "side": "进攻",
@@ -237,7 +237,7 @@
     },
     {
       "id": "reczz28ghvSe68zi",
-      "name": "A点车位火",
+      "name": "A点车位火-约8秒-站A小",
       "mapId": "reczz28gUk6fxskL",
       "agentId": "reczz28gWUrtbzy2",
       "side": "进攻",
@@ -248,6 +248,62 @@
       "stanceNote": "抵住角落",
       "aimNote": "瞄准房顶向右一点，直接释放",
       "note": "建议配合大招使用"
+    },
+    {
+      "id": "reczz28ghzewXSF6",
+      "name": "A点车位火-约5秒-站A小外",
+      "mapId": "reczz28gUk6fxskL",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": "进攻",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28ghzewXSF6_effect.webp",
+      "stanceImage": "/images/reczz28ghzewXSF6_stance.webp",
+      "aimImage": "/images/reczz28ghzewXSF6_aim.webp",
+      "stanceNote": "抵住角落",
+      "aimNote": "瞄准电线与楼房交界处，直接释放",
+      "note": "建议配合大招使用"
+    },
+    {
+      "id": "reczz28giJfZQs09",
+      "name": "A点车位火-约2.3秒-站A2楼",
+      "mapId": "reczz28gUk6fxskL",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": "进攻",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28giJfZQs09_effect.webp",
+      "stanceImage": "/images/reczz28giJfZQs09_stance.webp",
+      "aimImage": "/images/reczz28giJfZQs09_aim.webp",
+      "stanceNote": "抵住角落，蹲下",
+      "aimNote": "瞄准窗户最外围边框的转角处，直接释放",
+      "note": "可听见滴包再放，但有概率被强拆一半"
+    },
+    {
+      "id": "reczz28gifJycf11",
+      "name": "A点车位火-约2.4秒-站黑屋",
+      "mapId": "reczz28gUk6fxskL",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": "进攻",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28gifJycf11_effect.webp",
+      "stanceImage": "/images/reczz28gifJycf11_stance.webp",
+      "aimImage": "/images/reczz28gifJycf11_aim.webp",
+      "stanceNote": "框内位置均可，容错很高",
+      "aimNote": "屋檐铁条下延伸处即可，容错高，直接释放",
+      "note": "可听见滴包再放，速度很快"
+    },
+    {
+      "id": "reczz28giks5CFTY",
+      "name": "A点车位火-约3秒-站黑屋后出口",
+      "mapId": "reczz28gUk6fxskL",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": "进攻",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28giks5CFTY_effect.webp",
+      "stanceImage": "/images/reczz28giks5CFTY_stance.webp",
+      "aimImage": "/images/reczz28giks5CFTY_aim.webp",
+      "stanceNote": "抵住角落",
+      "aimNote": "瞄准车厢右上角",
+      "note": "可听见滴包再放，但会被拆一半"
     }
   ]
 }
