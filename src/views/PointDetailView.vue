@@ -59,6 +59,24 @@ const blocks = [
 const aimBlock = blocks[2]
 const secondaryBlocks = blocks.slice(0, 2)
 
+// 区域色：淡底 + 同色文字 + 细描边，避免实色块过重
+const AREA_TAG = {
+  A点: 'bg-valaccent/10 text-valaccent2 ring-valaccent/25',
+  B点: 'bg-sky-500/10 text-sky-300 ring-sky-500/25',
+  C点: 'bg-emerald-500/10 text-emerald-300 ring-emerald-500/25',
+  中路: 'bg-amber-500/10 text-amber-300 ring-amber-500/25',
+  其他: 'bg-slate-500/10 text-slate-300 ring-slate-500/25'
+}
+const AREA_BAR = {
+  A点: 'bg-valaccent',
+  B点: 'bg-sky-500',
+  C点: 'bg-emerald-500',
+  中路: 'bg-amber-500',
+  其他: 'bg-slate-500'
+}
+const areaTagClass = computed(() => AREA_TAG[point.value?.area] || AREA_TAG.其他)
+const areaBarClass = computed(() => AREA_BAR[point.value?.area] || AREA_BAR.其他)
+
 // 只有非空图片进入灯箱轮播
 const images = computed(() => {
   const p = point.value
@@ -122,51 +140,21 @@ function onKey(e) {
 <template>
   <div class="modal-overlay fixed inset-0 z-40 flex flex-col bg-valbg">
     <!-- 常驻操作条：返回列表 / 当前点位 / 上一个·下一个 -->
-    <div class="shrink-0 border-b border-white/8 bg-[rgba(15,25,35,0.72)] backdrop-blur">
-      <div class="mx-auto flex h-14 w-full max-w-content items-center gap-2 px-3 sm:gap-3 sm:px-6">
+    <div class="relative shrink-0 bg-valbg">
+      <div class="mx-auto flex h-14 w-full max-w-content items-center gap-3 px-4 sm:px-6">
         <button
           type="button"
-          class="-ml-1 flex shrink-0 items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2.5 py-1.5 text-[13px] text-valtext transition hover:border-white/25 hover:bg-white/10"
+          class="group -ml-1 flex shrink-0 items-center gap-1.5 rounded-full text-valmuted transition hover:text-valtext"
+          aria-label="返回列表"
           @click="backToList"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 18l-6-6 6-6"></path>
-          </svg>
-          <span>返回列表</span>
-        </button>
-
-        <div class="min-w-0 flex-1">
-          <div class="truncate text-[13px] font-semibold leading-tight text-valtext">
-            {{ point?.name }}
-          </div>
-          <div class="truncate text-[11px] leading-tight text-valmuted">
-            {{ agent?.name }} · {{ map?.name
-            }}<template v-if="position"> · {{ position }}</template>
-          </div>
-        </div>
-
-        <div class="flex shrink-0 items-center gap-1">
-          <button
-            type="button"
-            class="flex h-8 items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 text-[12px] text-valmuted transition hover:border-white/25 hover:text-valtext disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-valmuted"
-            :disabled="!prevPoint"
-            @click="goPoint(prevPoint)"
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 transition group-hover:bg-white/10"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
+              width="14"
+              height="14"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -177,19 +165,53 @@ function onKey(e) {
             >
               <path d="M15 18l-6-6 6-6"></path>
             </svg>
-            <span class="hidden sm:inline">上一条</span>
+          </span>
+          <span class="hidden text-[12px] sm:inline">返回列表</span>
+        </button>
+
+        <div class="flex min-w-0 flex-1 items-baseline justify-center gap-2">
+          <span class="truncate text-[12px] tracking-wide text-valmuted">
+            {{ agent?.name }} · {{ map?.name }}
+          </span>
+          <span v-if="position" class="shrink-0 text-[11px] tabular-nums text-valmuted"
+            >{{ position }}</span
+          >
+        </div>
+
+        <div class="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-valmuted transition hover:bg-white/10 hover:text-valaccent2 disabled:cursor-not-allowed disabled:opacity-25 disabled:hover:bg-white/5 disabled:hover:text-valmuted"
+            aria-label="上一条"
+            :disabled="!prevPoint"
+            @click="goPoint(prevPoint)"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
           </button>
           <button
             type="button"
-            class="flex h-8 items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 text-[12px] text-valmuted transition hover:border-white/25 hover:text-valtext disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-valmuted"
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-valmuted transition hover:bg-white/10 hover:text-valaccent2 disabled:cursor-not-allowed disabled:opacity-25 disabled:hover:bg-white/5 disabled:hover:text-valmuted"
+            aria-label="下一条"
             :disabled="!nextPoint"
             @click="goPoint(nextPoint)"
           >
-            <span class="hidden sm:inline">下一条</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
+              width="13"
+              height="13"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -203,6 +225,9 @@ function onKey(e) {
           </button>
         </div>
       </div>
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/12 to-transparent"
+      ></div>
     </div>
 
     <div ref="scroller" class="sheet-scroll min-h-0 flex-1 overflow-y-auto">
@@ -210,17 +235,13 @@ function onKey(e) {
         <template v-if="point">
           <header class="mb-5">
             <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-xl font-bold text-valtext">{{ point.name }}</h1>
+              <h1 class="text-[22px] font-bold leading-tight text-valtext sm:text-2xl">
+                {{ point.name }}
+              </h1>
               <span
                 v-if="point.area"
-                class="rounded px-2 py-0.5 text-[11px] font-medium text-white"
-                :class="{
-                  'bg-valaccent': point.area === 'A点',
-                  'bg-sky-500': point.area === 'B点',
-                  'bg-emerald-500': point.area === 'C点',
-                  'bg-amber-500': point.area === '中路',
-                  'bg-slate-500': point.area === '其他'
-                }"
+                class="rounded-full px-2 py-0.5 text-[11px] font-medium ring-1"
+                :class="areaTagClass"
                 >{{ point.area }}</span
               >
             </div>
@@ -275,8 +296,11 @@ function onKey(e) {
 
           <!-- 备注：整条点位的补充，不属于某一张图 -->
           <div v-if="point.note" class="mt-6">
-            <section class="rounded-lg bg-valcard p-4">
-              <h3 class="mb-1 text-xs tracking-wider text-valmuted">备注</h3>
+            <section
+              class="relative overflow-hidden rounded-lg border border-white/8 bg-valcard py-4 pl-5 pr-4"
+            >
+              <span class="absolute inset-y-0 left-0 w-[3px]" :class="areaBarClass"></span>
+              <h3 class="mb-1.5 text-[11px] uppercase tracking-[0.18em] text-valmuted">备注</h3>
               <p class="whitespace-pre-wrap text-sm leading-relaxed text-valtext">
                 {{ point.note }}
               </p>
