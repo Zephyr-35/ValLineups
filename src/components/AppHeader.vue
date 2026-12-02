@@ -3,6 +3,7 @@ import { updatedAt } from '../data'
 
 function fmt(iso) {
   if (!iso) return ''
+  // 2026-12-02T09:30:00+08:00 -> 2026-12-02 09:30
   return iso.replace('T', ' ').slice(0, 16)
 }
 </script>
@@ -13,8 +14,13 @@ function fmt(iso) {
   >
     <div class="mx-auto flex h-14 w-full max-w-content items-center justify-between px-4 sm:px-6">
       <div class="flex items-baseline gap-2">
-        <span class="text-[15px] font-bold tracking-[0.25em] text-valtext">VALORANT</span>
-        <span class="text-[15px] font-light tracking-[0.3em] text-valaccent">LINEUPS</span>
+        <span
+          class="text-[15px] font-bold tracking-[0.25em] text-valtext"
+          >VALORANT</span
+        >
+        <span class="text-[15px] font-light tracking-[0.3em] text-valaccent"
+          >LINEUPS</span
+        >
       </div>
       <div v-if="updatedAt" class="hidden text-xs text-valmuted sm:block">
         最后更新 {{ fmt(updatedAt) }}

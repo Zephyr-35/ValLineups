@@ -4,6 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
+        // 深色 Valorant 风格
         valbg: '#0f1923',
         valcard: '#1a242f',
         valcard2: '#22303d',

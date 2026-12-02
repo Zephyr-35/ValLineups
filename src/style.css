@@ -15,10 +15,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* 图片懒加载占位时的统一过渡 */
 img {
   display: block;
 }
 
+/* 自定义滚动条（深色） */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -34,6 +36,7 @@ img {
   background: #3a4d5e;
 }
 
+/* lightbox 淡入 */
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.18s ease;

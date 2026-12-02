@@ -21,10 +21,13 @@ const blocks = [
   { title: '瞄点图', key: 'aimImage' }
 ]
 
+// 只有非空图片进入灯箱轮播
 const images = computed(() => {
   const p = point.value
   if (!p) return []
-  return blocks.filter((b) => p[b.key]).map((b) => ({ title: b.title, src: p[b.key] }))
+  return blocks
+    .filter((b) => p[b.key])
+    .map((b) => ({ title: b.title, src: p[b.key] }))
 })
 
 const lbIndex = ref(0)
@@ -55,9 +58,15 @@ const notes = computed(() => {
     <nav class="mb-5 flex flex-wrap items-center gap-2 text-sm text-valmuted">
       <RouterLink to="/" class="hover:text-valtext">首页</RouterLink>
       <span>›</span>
-      <RouterLink :to="`/${mapId}`" class="hover:text-valtext">{{ map?.name }}</RouterLink>
+      <RouterLink :to="`/${mapId}`" class="hover:text-valtext">{{
+        map?.name
+      }}</RouterLink>
       <span>›</span>
-      <RouterLink :to="`/${mapId}/${agentId}`" class="hover:text-valtext">{{ agent?.name }}</RouterLink>
+      <RouterLink
+        :to="`/${mapId}/${agentId}`"
+        class="hover:text-valtext"
+        >{{ agent?.name }}</RouterLink
+      >
       <span>›</span>
       <span class="truncate text-valtext">{{ point?.name }}</span>
     </nav>
@@ -70,11 +79,15 @@ const notes = computed(() => {
             v-if="point.side"
             class="rounded px-2 py-0.5 text-[11px] font-medium text-white"
             :class="point.side === '进攻' ? 'bg-valaccent' : 'bg-sky-500'"
-          >{{ point.side }}</span>
+            >{{ point.side }}</span
+          >
         </div>
-        <p v-if="point.skill" class="mt-1 text-sm text-valmuted">技能：{{ point.skill }}</p>
+        <p v-if="point.skill" class="mt-1 text-sm text-valmuted">
+          技能：{{ point.skill }}
+        </p>
       </header>
 
+      <!-- 三张图区块 -->
       <div class="grid gap-4 sm:grid-cols-3">
         <div v-for="b in blocks" :key="b.key">
           <div class="mb-1.5 text-sm text-valmuted">{{ b.title }}</div>
@@ -89,16 +102,32 @@ const notes = computed(() => {
         </div>
       </div>
 
+      <!-- 文字说明区 -->
       <div class="mt-6 space-y-3">
-        <section v-for="n in notes" :key="n.title" class="rounded-lg bg-valcard p-4">
-          <h3 class="mb-1 text-xs tracking-wider text-valmuted">{{ n.title }}</h3>
-          <p class="whitespace-pre-wrap text-sm leading-relaxed text-valtext">{{ n.value || '—' }}</p>
+        <section
+          v-for="n in notes"
+          :key="n.title"
+          class="rounded-lg bg-valcard p-4"
+        >
+          <h3 class="mb-1 text-xs tracking-wider text-valmuted">
+            {{ n.title }}
+          </h3>
+          <p class="whitespace-pre-wrap text-sm leading-relaxed text-valtext">
+            {{ n.value || '—' }}
+          </p>
         </section>
       </div>
     </template>
 
-    <div v-else class="rounded-lg bg-valcard p-10 text-center text-valmuted">未找到该点位</div>
+    <div v-else class="rounded-lg bg-valcard p-10 text-center text-valmuted">
+      未找到该点位
+    </div>
 
-    <Lightbox v-if="lbOpen && images.length" :images="images" v-model="lbIndex" @close="lbOpen = false" />
+    <Lightbox
+      v-if="lbOpen && images.length"
+      :images="images"
+      v-model="lbIndex"
+      @close="lbOpen = false"
+    />
   </div>
 </template>

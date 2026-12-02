@@ -47,24 +47,30 @@ async function call(method, path, body) {
   return text ? JSON.parse(text) : {}
 }
 
-// 要推送的相对路径（相对项目根）
+// 要推送的相对路径：源码目录整体扫描，避免漏文件
+function walk(relDir, filter) {
+  const out = []
+  const base = join(ROOT, relDir)
+  if (!existsSync(base)) return out
+  for (const name of readdirSync(base, { withFileTypes: true })) {
+    const rel = `${relDir}/${name.name}`
+    if (name.isDirectory()) out.push(...walk(rel, filter))
+    else if (filter(rel)) out.push(rel)
+  }
+  return out
+}
+
 const files = [
-  'src/data/lineups.json',
-  'src/utils/sortMaps.js',
-  'src/views/HomeView.vue',
-  'src/components/MapGrid.vue',
-  'scripts/sync.mjs',
-  'scripts/push-repo.mjs',
+  ...walk('src', (p) => /\.(vue|js|json|css)$/.test(p)),
+  ...walk('public', (p) => /\.(webp|png|jpe?g|svg|ico|txt)$/.test(p)),
+  ...walk('scripts', (p) => /\.mjs$/.test(p)),
+  'index.html',
+  'package.json',
+  'vite.config.js',
+  'tailwind.config.js',
+  'postcss.config.js',
   '更新并发布.bat'
 ]
-
-// public/images 下的所有图片
-const imgDir = join(ROOT, 'public', 'images')
-if (existsSync(imgDir)) {
-  for (const f of readdirSync(imgDir)) {
-    if (/\.(webp|png|jpe?g)$/i.test(f)) files.push(`public/images/${f}`)
-  }
-}
 
 const missing = files.filter((f) => !existsSync(join(ROOT, f)))
 if (missing.length) {

@@ -5,6 +5,7 @@ import { imageUrl } from '../data'
 const props = defineProps({
   src: { type: String, default: '' },
   alt: { type: String, default: '' },
+  // Tailwind aspect class, e.g. 'aspect-video' / 'aspect-square' / 'aspect-[4/3]'
   aspect: { type: String, default: 'aspect-video' },
   clickable: { type: Boolean, default: false },
   placeholderText: { type: String, default: '暂无图片' }
@@ -26,8 +27,22 @@ const url = computed(() => imageUrl(props.src))
       loading="lazy"
       class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
     />
-    <div v-else class="flex h-full w-full flex-col items-center justify-center gap-2 text-valmuted">
-      <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div
+      v-else
+      class="flex h-full w-full flex-col items-center justify-center gap-2 text-valmuted"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="34"
+        height="34"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
         <circle cx="8.5" cy="8.5" r="1.5"></circle>
         <path d="M21 15l-5-5L5 21"></path>
