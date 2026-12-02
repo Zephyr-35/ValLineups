@@ -14,21 +14,27 @@ function onKey(e) {
 
 onMounted(() => {
   window.addEventListener('keydown', onKey)
+  // 锁滚动时补上滚动条宽度的内边距，否则页面会横向跳一下
+  const gap = window.innerWidth - document.documentElement.clientWidth
   document.body.style.overflow = 'hidden'
+  if (gap > 0) document.body.style.paddingRight = `${gap}px`
+  document.body.dataset.modalOpen = '1'
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
   document.body.style.overflow = ''
+  document.body.style.paddingRight = ''
+  delete document.body.dataset.modalOpen
 })
 </script>
 
 <template>
   <Teleport to="body">
     <div
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+      class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
       @click.self="emit('close')"
     >
-      <div class="w-full max-w-md rounded-xl bg-valcard p-5 shadow-2xl">
+      <div class="modal-panel w-full max-w-md rounded-xl bg-valcard p-5 shadow-2xl">
         <div class="mb-4 flex items-start justify-between">
           <div>
             <div class="text-xs tracking-wider text-valmuted">选择英雄</div>
