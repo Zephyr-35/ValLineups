@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import ImageBlock from '../components/ImageBlock.vue'
 import Lightbox from '../components/Lightbox.vue'
 import PointNote from '../components/PointNote.vue'
+import AppFooter from '../components/AppFooter.vue'
 import { mapById, agentById, pointById, pointsByMapAgent } from '../data'
 
 const props = defineProps({
@@ -144,7 +145,7 @@ function onKey(e) {
 </script>
 
 <template>
-  <div class="modal-overlay fixed inset-0 z-40 flex flex-col bg-valbg">
+  <div class="modal-overlay fixed inset-x-0 bottom-0 top-[57px] z-40 flex flex-col bg-valbg">
     <!-- 常驻操作条：返回列表 / 当前点位 / 上一个·下一个 -->
     <div class="relative shrink-0 bg-valbg">
       <div class="mx-auto flex h-14 w-full max-w-content items-center gap-3 px-4 sm:px-6">
@@ -244,7 +245,7 @@ function onKey(e) {
     <div ref="scroller" class="sheet-scroll sheet-in min-h-0 flex-1 overflow-y-auto">
       <div
         :key="point?.id || 'empty'"
-        class="point-fade mx-auto w-full max-w-content px-4 pb-14 pt-5 sm:px-6"
+        class="point-fade mx-auto w-full max-w-content px-4 pb-10 pt-5 sm:px-6"
       >
         <template v-if="point">
           <header class="mb-5">
@@ -326,6 +327,9 @@ function onKey(e) {
           未找到该点位
         </div>
       </div>
+
+      <!-- 站点页脚：与主站同一组件，滚到内容末尾才出现 -->
+      <AppFooter />
     </div>
 
     <Lightbox
