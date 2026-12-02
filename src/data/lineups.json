@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T12:10:14+08:00",
+  "updatedAt": "2026-12-02T18:57:39+08:00",
   "maps": [
     {
       "id": "reczz28gUk6fxcOV",
@@ -199,22 +199,8 @@
     {
       "id": "reczz28gWUrtau5N",
       "name": "K/O",
-      "mapId": "reczz28gUk6fxcOV",
-      "mapIds": [
-        "reczz28gUk6fxcOV",
-        "reczz28gUk6fxskL",
-        "reczz28gUk6fze2d",
-        "reczz28gUk6fy7iF",
-        "reczz28gUk6fwueA",
-        "reczz28gUk6fxf39",
-        "reczz28gVteN9t4h",
-        "reczz28gVteN9gAk",
-        "reczz28gVteNAd9p",
-        "reczz28gVteNA9Zp",
-        "reczz28gVteN8GXM",
-        "reczz28gVteN9awO",
-        "reczz28gVteN9kyE"
-      ],
+      "mapId": null,
+      "mapIds": [],
       "role": "先锋",
       "coverImage": "/images/reczz28gWUrtau5N_agent.webp",
       "coverThumb": "/images/reczz28gWUrtau5N_agent_thumb.webp"

@@ -13,6 +13,39 @@ if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Path $logDir | Out
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $logPath = Join-Path $logDir ('发布-' + $stamp + '.txt')
 
+# ---------- 定位 Node ----------
+$nodeExe = $null
+$nodeCandidates = @(
+  (Join-Path $Root 'tools\node\node.exe'),
+  'C:\Program Files\nodejs\node.exe',
+  (Join-Path $env:LOCALAPPDATA 'Programs\nodejs\node.exe')
+)
+foreach ($c in $nodeCandidates) {
+  if (Test-Path -LiteralPath $c) { $nodeExe = $c; break }
+}
+if (-not $nodeExe) {
+  $cmd = Get-Command node -ErrorAction SilentlyContinue
+  if ($cmd) { $nodeExe = $cmd.Source }
+}
+
+# ---------- 定位 lark-cli ----------
+$binDir = Join-Path $Root 'tools\bin'
+$larkExe = Join-Path $binDir 'lark-cli.exe'
+if (-not (Test-Path -LiteralPath $larkExe)) {
+  $envRoot = Join-Path $env:LOCALAPPDATA 'Doubao\User Data\Default\sandbox_envs_dir\envs'
+  $hit = $null
+  if (Test-Path -LiteralPath $envRoot) {
+    $hit = Get-ChildItem -LiteralPath $envRoot -Filter 'lark-cli.exe' -Recurse -File -ErrorAction SilentlyContinue |
+           Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  }
+  if ($hit) {
+    if (-not (Test-Path $binDir)) { New-Item -ItemType Directory -Path $binDir -Force | Out-Null }
+    Copy-Item -LiteralPath $hit.FullName -Destination $larkExe -Force
+  }
+}
+if (Test-Path -LiteralPath $larkExe) { $env:PATH = $binDir + ';' + $env:PATH }
+if ($nodeExe) { $env:PATH = (Split-Path -Parent $nodeExe) + ';' + $env:PATH }
+
 $lockPath = Join-Path $Root '.publish.lock'
 if (Test-Path $lockPath) {
   $oldPid = 0
@@ -116,7 +149,9 @@ function Update-UI([string]$title, [string]$detail, [string]$color) {
 function Invoke-Step([string]$titleText, [string]$command) {
   Update-UI $titleText '执行中…' 'run'
   $started = Get-Date
-  $p = Start-Process -FilePath 'cmd.exe' -ArgumentList '/c', ($command + ' >> "' + $logPath + '" 2>&1') -WindowStyle Hidden -PassThru
+  $chcp = 'chcp 65001>nul'
+  if (Test-Path 'C:\Windows\System32\chcp.com') { $chcp = 'C:\Windows\System32\chcp.com 65001>nul' }
+  $p = Start-Process -FilePath 'C:\Windows\System32\cmd.exe' -ArgumentList '/c', ($chcp + ' & ' + $command + ' >> "' + $logPath + '" 2>&1') -WindowStyle Hidden -PassThru
   while (-not $p.HasExited) {
     $sec = [int]((Get-Date) - $started).TotalSeconds
     $lblStep.Text = '执行中… 已 ' + $sec + ' 秒（日志：logs\' + (Split-Path $logPath -Leaf) + '）'
@@ -132,7 +167,20 @@ $form.Show()
 
 ('=== ValLineups 发布 ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ===') | Out-File -FilePath $logPath -Encoding utf8
 
-$code1 = Invoke-Step '第 1 步：从飞书同步数据' 'node scripts\sync.mjs'
+if (-not $nodeExe) {
+  Update-UI '发布失败' '找不到 node。请确认 tools\node\node.exe 还在原位置。' 'err'
+  $btnLog.Visible = $true
+  $btnClose.Focus()
+  while (-not $form.IsDisposed) {
+    [System.Windows.Forms.Application]::DoEvents()
+    Start-Sleep -Milliseconds 150
+  }
+  Remove-Item -Path $lockPath -Force -ErrorAction SilentlyContinue
+  exit 1
+}
+
+$nodeCmd = '"' + $nodeExe + '"'
+$code1 = Invoke-Step '第 1 步：从飞书同步数据' ($nodeCmd + ' scripts\sync.mjs')
 $failed = $false
 $noChange = $false
 
@@ -143,7 +191,7 @@ if ($code1 -ne 0) {
   if ($before -eq $after) {
     $noChange = $true
   } else {
-    $code2 = Invoke-Step '第 2 步：发布到 GitHub' 'node scripts\push-repo.mjs'
+    $code2 = Invoke-Step '第 2 步：发布到 GitHub' ($nodeCmd + ' scripts\push-repo.mjs')
     if ($code2 -ne 0) { $failed = $true }
   }
 }
