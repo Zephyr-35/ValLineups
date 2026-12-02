@@ -1,6 +1,18 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'
+
+// 邮箱不在源码里以明文出现：运行时由两段编码拼装，减少被爬虫直接抓取。
+const mailText = ref('')
+const mailHref = ref('#')
+onMounted(() => {
+  const a = atob('MTcxMDkxNA==')
+  const b = atob('cXEuY29t')
+  const addr = `${a}@${b}`
+  mailText.value = addr
+  mailHref.value = `mailto:${addr}?subject=${encodeURIComponent('ValLineups 反馈')}`
+})
 </script>
 
 <template>
@@ -19,7 +31,7 @@ import AppHeader from './components/AppHeader.vue'
           本网站由「云澜寄晚」制作 · 点位整理自公开网络资料，如有侵权请联系删除
         </p>
         <a
-          href="mailto:1710914@qq.com?subject=ValLineups%20%E5%8F%8D%E9%A6%88"
+          :href="mailHref"
           class="group inline-flex items-center gap-1.5 text-[11px] tracking-[0.04em] text-valmuted transition hover:text-valtext"
           style="font-variant-numeric: tabular-nums"
         >
@@ -39,7 +51,7 @@ import AppHeader from './components/AppHeader.vue'
             <rect x="3" y="5" width="18" height="14" rx="2"></rect>
             <path d="M3.5 6.5l8.5 6 8.5-6"></path>
           </svg>
-          <span class="decoration-white/40 underline-offset-4 group-hover:underline">1710914@qq.com</span>
+          <span class="decoration-white/40 underline-offset-4 group-hover:underline">{{ mailText }}</span>
         </a>
       </div>
     </footer>
