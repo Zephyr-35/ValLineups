@@ -66,6 +66,7 @@ const files = [
   ...walk('scripts', (p) => /\.mjs$/.test(p)),
   'index.html',
   'package.json',
+  'package-lock.json',
   'vite.config.js',
   'tailwind.config.js',
   'postcss.config.js',
