@@ -38,3 +38,4 @@ for (const m of data.maps || []) m.coverThumb = thumbPath(m.coverImage)
 for (const a of data.agents || []) a.coverThumb = thumbPath(a.coverImage)
 writeFileSync(jsonPath, JSON.stringify(data, null, 2) + '\n')
 console.log('已写入 lineups.json 的 coverThumb 字段')
+

@@ -117,6 +117,10 @@ function fetchTableNdjson(tableId) {
   return readNdjson(tmp)
 }
 
+function readNdjsonTemp(tableId) {
+  return readNdjson(join(ROOT, `.sync_${tableId}.ndjson`))
+}
+
 function readNdjson(file) {
   if (!existsSync(file)) return null
   const rows = []
@@ -140,18 +144,15 @@ function readLocalNdjson(tableId) {
 function getRows(tableId, label) {
   let lastErr
   try {
-    const rows = fetchTableJson(tableId)
-    if (rows?.length) {
-      console.log(`  ${label}: 通过 lark-cli json 取得 ${rows.length} 条`)
-      return rows
-    }
+    const rows = fetchTableJson(tableId) // 空表也返回 []，属于成功
+    console.log(`  ${label}: 通过 lark-cli json 取得 ${rows.length} 条`)
+    return rows
   } catch (e) { lastErr = e }
   try {
-    const rows = fetchTableNdjson(tableId)
-    if (rows?.length) {
-      console.log(`  ${label}: 通过 lark-cli ndjson 取得 ${rows.length} 条`)
-      return rows
-    }
+    fetchTableNdjson(tableId) // 命令成功即视为读到（空表为 null）
+    const rows = readNdjsonTemp(tableId)
+    console.log(`  ${label}: 通过 lark-cli ndjson 取得 ${rows?.length || 0} 条`)
+    return rows || []
   } catch (e) { lastErr = e }
   try {
     const rows = readLocalNdjson(tableId)
@@ -223,7 +224,7 @@ async function downloadImage({ token, base, ext, recordId, tableId }) {
       if (w >= h) { w = maxEdge; h = null } else { h = maxEdge; w = null }
     }
     await sharp(tmpPath).resize(w, h, { withoutEnlargement: true }).webp({ quality: 82 }).toFile(webpPath)
-    if (existsSync(tmpPath)) unlinkSync(tmpPath)
+    try { if (existsSync(tmpPath)) unlinkSync(tmpPath) } catch { /* Windows 偶尔锁文件，忽略 */ }
     converted = true
     downloadedCount++
   } catch {
@@ -324,7 +325,9 @@ const output = {
   points
 }
 
-// 生成/刷新缩略图，并把 coverThumb 写回数据，保证新图也能享受首屏优化
+writeFileSync(join(DATA_DIR, 'lineups.json'), JSON.stringify(output, null, 2) + '\n', 'utf8')
+
+// 生成/刷新缩略图，并把 coverThumb 写回数据（必须放在写 JSON 之后，否则会覆盖）
 try {
   const { spawnSync: run } = await import('node:child_process')
   const r = run(process.execPath, [join(ROOT, 'scripts', 'gen-thumbs.mjs')], { encoding: 'utf8' })
@@ -333,9 +336,9 @@ try {
   console.warn('缩略图生成异常：', e.message)
 }
 
-writeFileSync(join(DATA_DIR, 'lineups.json'), JSON.stringify(output, null, 2) + '\n', 'utf8')
 // 空图片目录也要能被 git 跟踪
 if (!existsSync(join(IMG_DIR, '.gitkeep'))) writeFileSync(join(IMG_DIR, '.gitkeep'), '', 'utf8')
 
 console.log(`\n完成：地图 ${maps.length} / 英雄 ${agents.length} / 点位 ${points.length} / 下载图片 ${downloadedCount} 张`)
 console.log(`输出：src/data/lineups.json（更新于 ${output.updatedAt}）`)
+
