@@ -23,7 +23,8 @@ const AREA_STYLE = {
   中路: { dot: 'bg-amber-400', rgb: '251,191,36' },
   其他: { dot: 'bg-slate-400', rgb: '148,163,184' }
 }
-const ALL_RGB = '255,70,85'
+// 「全部」不属于任何区域，用正文色做中性色，避免和 A点的红撞色
+const ALL_RGB = '236,232,225'
 
 const areaCounts = computed(() => {
   const m = new Map()
@@ -55,11 +56,15 @@ function pick(area) {
 }
 
 // 选中卡片的填充：区域色低透明度渐变 + 同色描边 + 向下柔光
-function cardStyle(rgb) {
+// strength 用来压淡「全部」的中性白，避免它比有区域色的卡片更抢眼
+function cardStyle(rgb, strength = 1) {
+  const a1 = (0.4 * strength).toFixed(3)
+  const a2 = (0.12 * strength).toFixed(3)
+  const ab = (0.62 * strength).toFixed(2)
   return {
-    background: `linear-gradient(145deg, rgba(${rgb},0.4) 0%, rgba(${rgb},0.12) 58%, rgba(26,36,47,0.7) 100%)`,
-    borderColor: `rgba(${rgb},0.62)`,
-    boxShadow: `0 10px 26px -12px rgba(${rgb},0.7), inset 0 0 0 1px rgba(${rgb},0.28), inset 0 1px 0 rgba(255,255,255,0.08)`
+    background: `linear-gradient(145deg, rgba(${rgb},${a1}) 0%, rgba(${rgb},${a2}) 58%, rgba(26,36,47,0.7) 100%)`,
+    borderColor: `rgba(${rgb},${ab})`,
+    boxShadow: `0 10px 26px -14px rgba(${rgb},${(0.55 * strength).toFixed(2)}), inset 0 0 0 1px rgba(${rgb},${(0.28 * strength).toFixed(2)}), inset 0 1px 0 rgba(255,255,255,0.08)`
   }
 }
 </script>
@@ -76,30 +81,29 @@ function cardStyle(rgb) {
       <span class="text-valtext">{{ agent?.name }}</span>
     </nav>
 
-    <div class="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-      <div>
-        <h1 class="text-xl font-bold text-valtext">
-          {{ agent?.name }}
-          <span v-if="agent?.role" class="text-sm font-normal text-valmuted"
-            >· {{ agent.role }}</span
-          >
-          <span class="ml-2 text-sm font-normal text-valmuted"
-            >· {{ map?.name }}</span
-          >
-        </h1>
-        <p class="mt-1 text-sm text-valmuted">
-          {{ list.length }} 个点位<template v-if="activeArea">
-            ，当前只看 {{ activeArea }}（{{ shown.length }} 个）</template
-          >
-        </p>
-      </div>
+    <div class="mb-4">
+      <h1 class="text-xl font-bold text-valtext">
+        {{ agent?.name }}
+        <span v-if="agent?.role" class="text-sm font-normal text-valmuted"
+          >· {{ agent.role }}</span
+        >
+        <span class="ml-2 text-sm font-normal text-valmuted"
+          >· {{ map?.name }}</span
+        >
+      </h1>
+      <p class="mt-1 text-sm text-valmuted">
+        {{ list.length }} 个点位<template v-if="activeArea">
+          ，当前只看 {{ activeArea }}（{{ shown.length }} 个）</template
+        >
+      </p>
+    </div>
 
-      <!-- 区域筛选卡片：单选，再点一次取消筛选 -->
-      <div
-        v-if="areaCounts.length > 1"
-        class="max-w-full overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        <div class="flex gap-2.5">
+    <!-- 区域筛选卡片：通栏单独一行，左边缘与卡片网格对齐，底部一条细线收口 -->
+    <div
+      v-if="areaCounts.length > 1"
+      class="mb-5 overflow-x-auto border-b border-white/8 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      <div class="flex gap-2.5">
         <button
           type="button"
           class="group relative flex h-[70px] w-[104px] sm:h-[76px] sm:w-[118px] shrink-0 flex-col justify-between overflow-hidden rounded-xl border px-3.5 py-3 text-left transition-all duration-200"
@@ -108,7 +112,7 @@ function cardStyle(rgb) {
               ? 'text-valtext'
               : 'border-white/10 bg-valcard text-valmuted hover:border-white/20 hover:bg-valcard2 hover:text-valtext'
           "
-          :style="activeArea === '' ? cardStyle(ALL_RGB) : {}"
+          :style="activeArea === '' ? cardStyle(ALL_RGB, 0.5) : {}"
           @click="activeArea = ''"
         >
           <span
@@ -120,7 +124,7 @@ function cardStyle(rgb) {
             }"
           ></span>
           <span class="flex items-center gap-1.5">
-            <span class="h-1.5 w-1.5 rounded-full bg-valaccent"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-white/85"></span>
             <span class="text-[13px] tracking-wide">全部</span>
           </span>
           <span class="text-[22px] font-bold leading-none tabular-nums text-valtext">{{ list.length }}</span>
@@ -165,7 +169,6 @@ function cardStyle(rgb) {
           <span class="text-[22px] font-bold leading-none tabular-nums text-valtext">{{ a.count }}</span>
         </button>
       </div>
-    </div>
     </div>
 
     <div
