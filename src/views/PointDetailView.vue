@@ -87,47 +87,47 @@ function noteOf(block) {
         </p>
       </header>
 
-      <!-- 图片区块：效果图与站位图并排，瞄点图独占整行；说明贴在各自图片上方 -->
+      <!-- 图片区块：效果图与站位图并排，瞄点图独占整行；说明贴在图片内的浮层上，不占布局高度 -->
       <div class="space-y-4">
         <div class="grid items-start gap-4 sm:grid-cols-2">
           <div v-for="b in secondaryBlocks" :key="b.key">
-            <div class="mb-1.5">
-              <div class="flex items-baseline gap-2 text-sm text-valmuted">
-                <span>{{ b.title }}</span>
-              </div>
-              <PointNote :text="noteOf(b)" />
+            <div class="mb-1.5 flex items-baseline gap-2 text-sm text-valmuted">
+              <span>{{ b.title }}</span>
             </div>
-            <ImageBlock
-              :src="point[b.key]"
-              :alt="b.title"
-              :placeholder-text="`暂无${b.title}`"
-              aspect="aspect-video"
-              :clickable="!!point[b.key]"
-              @click="openBlock(b)"
-            />
+            <div class="relative">
+              <ImageBlock
+                :src="point[b.key]"
+                :alt="b.title"
+                :placeholder-text="`暂无${b.title}`"
+                aspect="aspect-video"
+                :clickable="!!point[b.key]"
+                @click="openBlock(b)"
+              />
+              <PointNote :text="noteOf(b)" variant="pill" />
+            </div>
           </div>
         </div>
 
         <div>
-          <div class="mb-1.5">
-            <div class="flex items-baseline gap-2 text-sm text-valmuted">
-              <span>{{ aimBlock.title }}</span>
-              <span
-                v-if="point[aimBlock.key]"
-                class="text-[11px] text-valmuted opacity-70"
-                >点击可放大查看</span
-              >
-            </div>
-            <PointNote :text="noteOf(aimBlock)" />
+          <div class="mb-1.5 flex items-baseline gap-2 text-sm text-valmuted">
+            <span>{{ aimBlock.title }}</span>
+            <span
+              v-if="point[aimBlock.key]"
+              class="text-[11px] text-valmuted opacity-70"
+              >点击可放大查看</span
+            >
           </div>
-          <ImageBlock
-            :src="point[aimBlock.key]"
-            :alt="aimBlock.title"
-            :placeholder-text="`暂无${aimBlock.title}`"
-            aspect="aspect-video"
-            :clickable="!!point[aimBlock.key]"
-            @click="openBlock(aimBlock)"
-          />
+          <div class="relative">
+            <ImageBlock
+              :src="point[aimBlock.key]"
+              :alt="aimBlock.title"
+              :placeholder-text="`暂无${aimBlock.title}`"
+              aspect="aspect-video"
+              :clickable="!!point[aimBlock.key]"
+              @click="openBlock(aimBlock)"
+            />
+            <PointNote :text="noteOf(aimBlock)" variant="pill" />
+          </div>
         </div>
       </div>
 
