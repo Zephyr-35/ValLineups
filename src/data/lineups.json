@@ -6,91 +6,104 @@
       "name": "亚海悬城",
       "enName": "Ascent",
       "inRotation": false,
-      "coverImage": "/images/reczz28gUk6fxcOV_map.webp"
+      "coverImage": "/images/reczz28gUk6fxcOV_map.webp",
+      "coverThumb": "/images/reczz28gUk6fxcOV_map_thumb.webp"
     },
     {
       "id": "reczz28gUk6fxskL",
       "name": "源工重镇",
       "enName": "Bind",
       "inRotation": true,
-      "coverImage": "/images/reczz28gUk6fxskL_map.webp"
+      "coverImage": "/images/reczz28gUk6fxskL_map.webp",
+      "coverThumb": "/images/reczz28gUk6fxskL_map_thumb.webp"
     },
     {
       "id": "reczz28gUk6fze2d",
       "name": "隐世修所",
       "enName": "Haven",
       "inRotation": true,
-      "coverImage": "/images/reczz28gUk6fze2d_map.webp"
+      "coverImage": "/images/reczz28gUk6fze2d_map.webp",
+      "coverThumb": "/images/reczz28gUk6fze2d_map_thumb.webp"
     },
     {
       "id": "reczz28gUk6fy7iF",
       "name": "森寒冬港",
       "enName": "Icebox",
       "inRotation": false,
-      "coverImage": "/images/reczz28gUk6fy7iF_map.webp"
+      "coverImage": "/images/reczz28gUk6fy7iF_map.webp",
+      "coverThumb": "/images/reczz28gUk6fy7iF_map_thumb.webp"
     },
     {
       "id": "reczz28gUk6fwueA",
       "name": "莲华古城",
       "enName": "Lotus",
       "inRotation": true,
-      "coverImage": "/images/reczz28gUk6fwueA_map.webp"
+      "coverImage": "/images/reczz28gUk6fwueA_map.webp",
+      "coverThumb": "/images/reczz28gUk6fwueA_map_thumb.webp"
     },
     {
       "id": "reczz28gUk6fxf39",
       "name": "霓虹町",
       "enName": "Split",
       "inRotation": false,
-      "coverImage": "/images/reczz28gUk6fxf39_map.webp"
+      "coverImage": "/images/reczz28gUk6fxf39_map.webp",
+      "coverThumb": "/images/reczz28gUk6fxf39_map_thumb.webp"
     },
     {
       "id": "reczz28gVteN9t4h",
       "name": "微风岛屿",
       "enName": "Breeze",
       "inRotation": false,
-      "coverImage": "/images/reczz28gVteN9t4h_map.webp"
+      "coverImage": "/images/reczz28gVteN9t4h_map.webp",
+      "coverThumb": "/images/reczz28gVteN9t4h_map_thumb.webp"
     },
     {
       "id": "reczz28gVteN9gAk",
       "name": "裂变峡谷",
       "enName": "Fracture",
       "inRotation": false,
-      "coverImage": "/images/reczz28gVteN9gAk_map.webp"
+      "coverImage": "/images/reczz28gVteN9gAk_map.webp",
+      "coverThumb": "/images/reczz28gVteN9gAk_map_thumb.webp"
     },
     {
       "id": "reczz28gVteNAd9p",
       "name": "深海明珠",
       "enName": "Pearl",
       "inRotation": false,
-      "coverImage": "/images/reczz28gVteNAd9p_map.webp"
+      "coverImage": "/images/reczz28gVteNAd9p_map.webp",
+      "coverThumb": "/images/reczz28gVteNAd9p_map_thumb.webp"
     },
     {
       "id": "reczz28gVteNA9Zp",
       "name": "日落之城",
       "enName": "Sunset",
       "inRotation": true,
-      "coverImage": "/images/reczz28gVteNA9Zp_map.webp"
+      "coverImage": "/images/reczz28gVteNA9Zp_map.webp",
+      "coverThumb": "/images/reczz28gVteNA9Zp_map_thumb.webp"
     },
     {
       "id": "reczz28gVteN8GXM",
       "name": "幽邃地窟",
       "enName": "Abyss",
       "inRotation": true,
-      "coverImage": "/images/reczz28gVteN8GXM_map.webp"
+      "coverImage": "/images/reczz28gVteN8GXM_map.webp",
+      "coverThumb": "/images/reczz28gVteN8GXM_map_thumb.webp"
     },
     {
       "id": "reczz28gVteN9awO",
       "name": "盐海矿镇",
       "enName": "Corrode",
       "inRotation": true,
-      "coverImage": "/images/reczz28gVteN9awO_map.webp"
+      "coverImage": "/images/reczz28gVteN9awO_map.webp",
+      "coverThumb": "/images/reczz28gVteN9awO_map_thumb.webp"
     },
     {
       "id": "reczz28gVteN9kyE",
       "name": "天枢云阙",
       "enName": "Summit",
       "inRotation": true,
-      "coverImage": "/images/reczz28gVteN9kyE_map.webp"
+      "coverImage": "/images/reczz28gVteN9kyE_map.webp",
+      "coverThumb": "/images/reczz28gVteN9kyE_map_thumb.webp"
     }
   ],
   "agents": [
@@ -99,56 +112,64 @@
       "name": "蝰蛇",
       "mapId": "reczz28gUk6fxcOV",
       "role": "控场",
-      "coverImage": null
+      "coverImage": null,
+      "coverThumb": null
     },
     {
       "id": "reczz28gW7KKBaJV",
       "name": "捷风",
       "mapId": "reczz28gUk6fxskL",
       "role": "决斗者",
-      "coverImage": null
+      "coverImage": null,
+      "coverThumb": null
     },
     {
       "id": "reczz28gW7KKDvhw",
       "name": "蕾娜",
       "mapId": "reczz28gUk6fze2d",
       "role": "决斗者",
-      "coverImage": null
+      "coverImage": null,
+      "coverThumb": null
     },
     {
       "id": "reczz28gW7KKBDP4",
       "name": "贤者",
       "mapId": "reczz28gUk6fxcOV",
       "role": "哨卫",
-      "coverImage": null
+      "coverImage": null,
+      "coverThumb": null
     },
     {
       "id": "reczz28gW7KKEIUk",
       "name": "奇乐",
       "mapId": "reczz28gUk6fy7iF",
       "role": "哨卫",
-      "coverImage": null
+      "coverImage": null,
+      "coverThumb": null
     },
     {
       "id": "reczz28gW7KKBjtz",
       "name": "猎枭",
       "mapId": "reczz28gUk6fwueA",
       "role": "先锋",
-      "coverImage": null
+      "coverImage": null,
+      "coverThumb": null
     },
     {
       "id": "reczz28gW7KKBdDC",
       "name": "斯凯",
       "mapId": "reczz28gUk6fze2d",
       "role": "先锋",
-      "coverImage": null
+      "coverImage": null,
+      "coverThumb": null
     },
     {
       "id": "reczz28gW7KKAv0F",
       "name": "幽影",
       "mapId": "reczz28gUk6fxf39",
       "role": "控场",
-      "coverImage": null
+      "coverImage": null,
+      "coverThumb": null
     }
   ],
   "points": [

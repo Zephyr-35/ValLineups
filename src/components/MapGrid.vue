@@ -20,10 +20,11 @@ const emit = defineEmits(['select'])
     >
       <div class="relative aspect-[4/3] overflow-hidden rounded-lg bg-valcard2">
         <img
-          v-if="imageUrl(m.coverImage)"
-          :src="imageUrl(m.coverImage)"
+          v-if="imageUrl(m.coverThumb || m.coverImage)"
+          :src="imageUrl(m.coverThumb || m.coverImage)"
           :alt="m.name"
           loading="lazy"
+          decoding="async"
           class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
         />
         <div

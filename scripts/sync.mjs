@@ -324,6 +324,15 @@ const output = {
   points
 }
 
+// 生成/刷新缩略图，并把 coverThumb 写回数据，保证新图也能享受首屏优化
+try {
+  const { spawnSync: run } = await import('node:child_process')
+  const r = run(process.execPath, [join(ROOT, 'scripts', 'gen-thumbs.mjs')], { encoding: 'utf8' })
+  if (r.status !== 0) console.warn('缩略图生成失败：', (r.stdout || '') + (r.stderr || ''))
+} catch (e) {
+  console.warn('缩略图生成异常：', e.message)
+}
+
 writeFileSync(join(DATA_DIR, 'lineups.json'), JSON.stringify(output, null, 2) + '\n', 'utf8')
 // 空图片目录也要能被 git 跟踪
 if (!existsSync(join(IMG_DIR, '.gitkeep'))) writeFileSync(join(IMG_DIR, '.gitkeep'), '', 'utf8')
