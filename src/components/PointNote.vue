@@ -42,20 +42,18 @@ function toggle(e) {
     v-if="text"
     :class="
       variant === 'pill'
-        ? 'pointer-events-auto absolute right-2 top-2 max-w-[min(24rem,78%)] rounded-md border border-white/10 bg-[rgba(8,10,14,0.62)] px-2 py-1 backdrop-blur-sm'
+        ? 'pointer-events-auto absolute right-1.5 top-1.5 max-w-[72%] rounded-md border border-white/10 bg-[rgba(10,12,16,0.78)] px-1.5 py-0.5 backdrop-blur-sm sm:right-2 sm:top-2 sm:max-w-[min(24rem,78%)] sm:px-2 sm:py-1'
         : 'mt-0.5'
     "
     @click.stop
   >
     <p
       ref="el"
-      class="whitespace-pre-wrap leading-relaxed"
-      :class="
-        variant === 'pill'
-          ? 'text-[11px] text-white/90'
-          : 'text-xs text-valmuted'
-      "
-      :style="expanded ? '' : 'display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden'"
+      class="whitespace-pre-wrap leading-snug sm:leading-relaxed"
+      :class="[
+        variant === 'pill' ? 'text-[10px] text-white/90 sm:text-[11px]' : 'text-xs text-valmuted',
+        { 'note-clamp': !expanded }
+      ]"
     >
       {{ text }}
     </p>

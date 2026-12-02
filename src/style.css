@@ -103,3 +103,16 @@ img {
 .sheet-scroll {
   overscroll-behavior: contain;
 }
+
+/* 图片内的说明浮层：手机一行、桌面两行，溢出时显示「展开」 */
+.note-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .note-clamp {
+    -webkit-line-clamp: 2;
+  }
+}

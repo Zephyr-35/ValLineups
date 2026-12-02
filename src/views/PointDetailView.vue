@@ -138,7 +138,7 @@ function onKey(e) {
   <div class="modal-overlay fixed inset-x-0 bottom-0 top-[57px] z-40 flex flex-col bg-valbg">
     <!-- 常驻操作条：返回列表 / 当前点位 / 上一个·下一个 -->
     <div class="relative shrink-0 bg-valbg">
-      <div class="mx-auto flex h-14 w-full max-w-content items-center gap-3 px-4 sm:px-6">
+      <div class="mx-auto flex h-12 w-full max-w-content items-center gap-2 px-3 sm:h-14 sm:gap-3 sm:px-6">
         <button
           type="button"
           class="group -ml-1 flex shrink-0 items-center gap-1.5 rounded-full text-valmuted transition hover:text-valtext"
@@ -146,7 +146,7 @@ function onKey(e) {
           @click="backToList"
         >
           <span
-            class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 transition group-hover:bg-white/10"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 sm:h-8 sm:w-8 transition group-hover:bg-white/10"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -178,7 +178,7 @@ function onKey(e) {
         <div class="flex shrink-0 items-center gap-2">
           <button
             type="button"
-            class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-valmuted transition hover:bg-white/10 hover:text-valaccent2 disabled:cursor-not-allowed disabled:opacity-25 disabled:hover:bg-white/5 disabled:hover:text-valmuted"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 sm:h-8 sm:w-8 text-valmuted transition hover:bg-white/10 hover:text-valaccent2 disabled:cursor-not-allowed disabled:opacity-25 disabled:hover:bg-white/5 disabled:hover:text-valmuted"
             aria-label="上一条"
             :disabled="!prevPoint"
             @click="goPoint(prevPoint)"
@@ -200,7 +200,7 @@ function onKey(e) {
           </button>
           <button
             type="button"
-            class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-valmuted transition hover:bg-white/10 hover:text-valaccent2 disabled:cursor-not-allowed disabled:opacity-25 disabled:hover:bg-white/5 disabled:hover:text-valmuted"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 sm:h-8 sm:w-8 text-valmuted transition hover:bg-white/10 hover:text-valaccent2 disabled:cursor-not-allowed disabled:opacity-25 disabled:hover:bg-white/5 disabled:hover:text-valmuted"
             aria-label="下一条"
             :disabled="!nextPoint"
             @click="goPoint(nextPoint)"
@@ -227,31 +227,31 @@ function onKey(e) {
     <div ref="scroller" class="sheet-scroll sheet-in min-h-0 flex-1 overflow-y-auto">
       <div
         :key="point?.id || 'empty'"
-        class="point-fade mx-auto w-full max-w-content px-4 pb-10 pt-5 sm:px-6"
+        class="point-fade mx-auto w-full max-w-content px-3 pb-8 pt-3 sm:px-6 sm:pb-10 sm:pt-5"
       >
         <template v-if="point">
-          <header class="mb-5">
+          <header class="mb-3 sm:mb-5">
             <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-[22px] font-bold leading-tight text-valtext sm:text-2xl">
+              <h1 class="text-[17px] font-bold leading-tight text-valtext sm:text-2xl">
                 {{ point.name }}
               </h1>
               <span
                 v-if="point.area"
-                class="rounded-full px-2 py-0.5 text-[11px] font-medium"
+                class="rounded-full px-1.5 py-0.5 text-[10px] font-medium sm:px-2 sm:text-[11px]"
                 :style="areaTagStyle"
                 >{{ point.area }}</span
               >
             </div>
-            <p v-if="point.skill" class="mt-1 text-sm text-valmuted">
+            <p v-if="point.skill" class="mt-1 text-[13px] text-valmuted sm:text-sm">
               技能：{{ point.skill }}
             </p>
           </header>
 
           <!-- 图片区块：效果图与站位图并排，瞄点图独占整行；说明贴在图片内的浮层上 -->
-          <div class="space-y-4">
-            <div class="grid items-start gap-4 sm:grid-cols-2">
+          <div class="space-y-3 sm:space-y-4">
+            <div class="grid grid-cols-2 items-start gap-2.5 sm:gap-4">
               <div v-for="b in secondaryBlocks" :key="b.key">
-                <div class="mb-1.5 flex items-baseline gap-2 text-sm text-valmuted">
+                <div class="mb-1 flex items-baseline gap-2 text-[11px] text-valmuted sm:mb-1.5 sm:text-sm">
                   <span>{{ b.title }}</span>
                 </div>
                 <div class="relative">
@@ -269,11 +269,11 @@ function onKey(e) {
             </div>
 
             <div>
-              <div class="mb-1.5 flex items-baseline gap-2 text-sm text-valmuted">
+              <div class="mb-1 flex items-baseline gap-2 text-[11px] text-valmuted sm:mb-1.5 sm:text-sm">
                 <span>{{ aimBlock.title }}</span>
                 <span
                   v-if="point[aimBlock.key]"
-                  class="text-[11px] text-valmuted opacity-70"
+                  class="text-[10px] text-valmuted opacity-70 sm:text-[11px]"
                   >点击可放大查看</span
                 >
               </div>
@@ -292,9 +292,9 @@ function onKey(e) {
           </div>
 
           <!-- 备注：整条点位的补充，不属于某一张图 -->
-          <div v-if="point.note" class="mt-6">
+          <div v-if="point.note" class="mt-4 sm:mt-6">
             <section
-              class="relative overflow-hidden rounded-lg border border-white/8 bg-valcard py-4 pl-5 pr-4"
+              class="relative overflow-hidden rounded-lg border border-white/8 bg-valcard py-3 pl-4 pr-3 sm:py-4 sm:pl-5 sm:pr-4"
             >
               <span class="absolute inset-y-0 left-0 w-[3px]" :style="areaBarStyle"></span>
               <h3 class="mb-1.5 text-[11px] uppercase tracking-[0.18em] text-valmuted">备注</h3>
