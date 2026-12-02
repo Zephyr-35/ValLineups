@@ -69,6 +69,7 @@ const files = [
   'vite.config.js',
   'tailwind.config.js',
   'postcss.config.js',
+  'publish.ps1',
   '更新并发布.bat'
 ]
 
