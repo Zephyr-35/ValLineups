@@ -49,11 +49,11 @@ onBeforeUnmount(() => {
             v-for="a in agents"
             :key="a.id"
             type="button"
-            class="group flex flex-col items-center gap-1.5 rounded-lg bg-valcard2 p-3 transition hover:-translate-y-0.5 hover:bg-white/[0.06]"
+            class="group flex flex-col items-center gap-1.5 rounded-lg bg-valcard2 p-3"
             @click="emit('select', a.id)"
           >
             <div
-              class="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-valbg text-xl font-bold text-valaccent ring-1 ring-transparent transition group-hover:ring-valaccent/70"
+              class="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-valbg text-xl font-bold text-valaccent transition duration-300 ease-out group-hover:scale-110 group-hover:shadow-[0_0_0_1px_rgba(255,70,85,0.28),0_0_20px_-4px_rgba(255,70,85,0.55)]"
             >
               <img
                 v-if="imageUrl(a.coverImage)"
