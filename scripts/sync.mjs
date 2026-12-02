@@ -296,6 +296,7 @@ for (const r of pointRows) {
     mapId,
     agentId,
     side: firstSelect(r['攻防标签']),
+    area: firstSelect(r['区域']),
     skill: r['技能名称'] || null,
     effectImage: queueImage(r, '效果图', 'effect', r.record_id, T_POINT),
     stanceImage: queueImage(r, '站位图', 'stance', r.record_id, T_POINT),

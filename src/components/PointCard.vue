@@ -5,6 +5,15 @@ import { imageUrl } from '../data'
 const props = defineProps({
   point: { type: Object, required: true }
 })
+
+// 区域标签配色：A点红 / B点蓝 / C点绿 / 中路橙 / 其他灰
+const AREA_CLASS = {
+  A点: 'bg-valaccent',
+  B点: 'bg-sky-500',
+  C点: 'bg-emerald-500',
+  中路: 'bg-amber-500',
+  其他: 'bg-slate-500'
+}
 </script>
 
 <template>
@@ -44,10 +53,10 @@ const props = defineProps({
       </div>
 
       <span
-        v-if="point.side"
+        v-if="point.area"
         class="absolute left-2 top-2 rounded px-2 py-0.5 text-[11px] font-medium text-white"
-        :class="point.side === '进攻' ? 'bg-valaccent' : 'bg-sky-500'"
-        >{{ point.side }}</span
+        :class="AREA_CLASS[point.area] || 'bg-slate-500'"
+        >{{ point.area }}</span
       >
 
       <div
