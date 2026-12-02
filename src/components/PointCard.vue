@@ -1,6 +1,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { imageUrl } from '../data'
+import { areaRgb } from '../config/areas'
 
 const props = defineProps({
   point: { type: Object, required: true },
@@ -8,13 +9,15 @@ const props = defineProps({
   flash: { type: Boolean, default: false }
 })
 
-// 区域标签配色：A点红 / B点蓝 / C点绿 / 中路橙 / 其他灰
-const AREA_CLASS = {
-  A点: 'bg-valaccent',
-  B点: 'bg-sky-500',
-  C点: 'bg-emerald-500',
-  中路: 'bg-amber-500',
-  其他: 'bg-slate-500'
+// 卡片左上角的区域角标：深底胶囊 + 区域色小圆点 + 白字。
+// 不再用实色块铺一块颜色在图上——图片本身颜色就杂，实色块会显得很吵。
+function badgeStyle() {
+  return {
+    boxShadow: `inset 0 0 0 1px rgba(255,255,255,0.10)`
+  }
+}
+function dotStyle(area) {
+  return { background: `rgb(${areaRgb(area)})` }
 }
 </script>
 
@@ -57,10 +60,12 @@ const AREA_CLASS = {
 
       <span
         v-if="point.area"
-        class="absolute left-2 top-2 rounded px-2 py-0.5 text-[11px] font-medium text-white"
-        :class="AREA_CLASS[point.area] || 'bg-slate-500'"
-        >{{ point.area }}</span
+        class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded bg-black/50 px-2 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-sm"
+        :style="badgeStyle()"
       >
+        <span class="h-[5px] w-[5px] shrink-0 rounded-full" :style="dotStyle(point.area)"></span>
+        {{ point.area }}
+      </span>
 
       <div
         class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3"

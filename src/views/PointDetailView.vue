@@ -5,6 +5,7 @@ import ImageBlock from '../components/ImageBlock.vue'
 import Lightbox from '../components/Lightbox.vue'
 import PointNote from '../components/PointNote.vue'
 import AppFooter from '../components/AppFooter.vue'
+import { areaRgb } from '../config/areas'
 import { mapById, agentById, pointById, pointsByMapAgent } from '../data'
 
 const props = defineProps({
@@ -66,23 +67,18 @@ const blocks = [
 const aimBlock = blocks[2]
 const secondaryBlocks = blocks.slice(0, 2)
 
-// 区域色：淡底 + 同色文字 + 细描边，避免实色块过重
-const AREA_TAG = {
-  A点: 'bg-valaccent/10 text-valaccent2 ring-valaccent/25',
-  B点: 'bg-sky-500/10 text-sky-300 ring-sky-500/25',
-  C点: 'bg-emerald-500/10 text-emerald-300 ring-emerald-500/25',
-  中路: 'bg-amber-500/10 text-amber-300 ring-amber-500/25',
-  其他: 'bg-slate-500/10 text-slate-300 ring-slate-500/25'
-}
-const AREA_BAR = {
-  A点: 'bg-valaccent',
-  B点: 'bg-sky-500',
-  C点: 'bg-emerald-500',
-  中路: 'bg-amber-500',
-  其他: 'bg-slate-500'
-}
-const areaTagClass = computed(() => AREA_TAG[point.value?.area] || AREA_TAG.其他)
-const areaBarClass = computed(() => AREA_BAR[point.value?.area] || AREA_BAR.其他)
+// 区域色统一取自 src/config/areas.js，和列表页筛选卡是同一份色值。
+// 标签仍是「淡底 + 同色文字 + 细描边」的轻量做法，不用实色块压住标题。
+const areaRgbVal = computed(() => areaRgb(point.value?.area))
+const areaTagStyle = computed(() => ({
+  background: `rgba(${areaRgbVal.value},0.12)`,
+  color: `rgb(${areaRgbVal.value})`,
+  boxShadow: `inset 0 0 0 1px rgba(${areaRgbVal.value},0.28)`
+}))
+// 备注卡左侧竖条
+const areaBarStyle = computed(() => ({
+  background: `rgba(${areaRgbVal.value},0.85)`
+}))
 
 // 只有非空图片进入灯箱轮播
 const images = computed(() => {
@@ -255,8 +251,8 @@ function onKey(e) {
               </h1>
               <span
                 v-if="point.area"
-                class="rounded-full px-2 py-0.5 text-[11px] font-medium ring-1"
-                :class="areaTagClass"
+                class="rounded-full px-2 py-0.5 text-[11px] font-medium"
+                :style="areaTagStyle"
                 >{{ point.area }}</span
               >
             </div>
@@ -314,7 +310,7 @@ function onKey(e) {
             <section
               class="relative overflow-hidden rounded-lg border border-white/8 bg-valcard py-4 pl-5 pr-4"
             >
-              <span class="absolute inset-y-0 left-0 w-[3px]" :class="areaBarClass"></span>
+              <span class="absolute inset-y-0 left-0 w-[3px]" :style="areaBarStyle"></span>
               <h3 class="mb-1.5 text-[11px] uppercase tracking-[0.18em] text-valmuted">备注</h3>
               <p class="whitespace-pre-wrap text-sm leading-relaxed text-valtext">
                 {{ point.note }}

@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import PointCard from '../components/PointCard.vue'
 import { mapById, agentById, pointsByMapAgent } from '../data'
+import { AREA_ORDER, AREAS, AREA_ALL, areaRgb } from '../config/areas'
 
 const props = defineProps({
   mapId: { type: String, required: true },
@@ -13,18 +14,8 @@ const map = computed(() => mapById(props.mapId))
 const agent = computed(() => agentById(props.agentId))
 const list = computed(() => pointsByMapAgent(props.mapId, props.agentId))
 
-// 区域顺序固定，只为实际有数据的区域生成筛选卡
-const AREA_ORDER = ['A点', 'B点', 'C点', '中路', '其他']
-// 每个区域一个主色（rgb 分量），用于圆点、选中态渐变底与描边
-const AREA_STYLE = {
-  A点: { dot: 'bg-valaccent', rgb: '255,70,85' },
-  B点: { dot: 'bg-sky-400', rgb: '56,189,248' },
-  C点: { dot: 'bg-emerald-400', rgb: '52,211,153' },
-  中路: { dot: 'bg-amber-400', rgb: '251,191,36' },
-  其他: { dot: 'bg-slate-400', rgb: '148,163,184' }
-}
-// 「全部」不属于任何区域，用正文色做中性色，避免和 A点的红撞色
-const ALL_RGB = '236,232,225'
+// 区域顺序与配色都来自 src/config/areas.js，详情页共用同一份，避免两边色值不同步
+const ALL_RGB = AREA_ALL.rgb
 
 const areaCounts = computed(() => {
   const m = new Map()
@@ -72,16 +63,24 @@ watch(
   }
 )
 
-// 选中卡片的填充：区域色低透明度渐变 + 同色描边 + 向下柔光
-// strength 用来压淡「全部」的中性白，避免它比有区域色的卡片更抢眼
+// 选中卡片的填充：只留一层 12% 的极淡区域底色 + 同色描边 + 内侧细描边。
+// 区域色本身已等明度，不需要再用大面积渐变去强调，靠左侧竖条和圆点识别即可。
+// strength 用来压淡「全部」的中性白，让它永远不如区域色抢眼。
 function cardStyle(rgb, strength = 1) {
-  const a1 = (0.4 * strength).toFixed(3)
-  const a2 = (0.12 * strength).toFixed(3)
-  const ab = (0.62 * strength).toFixed(2)
+  const a1 = (0.14 * strength).toFixed(3)
+  const a2 = (0.05 * strength).toFixed(3)
+  const ab = (0.40 * strength).toFixed(2)
   return {
-    background: `linear-gradient(145deg, rgba(${rgb},${a1}) 0%, rgba(${rgb},${a2}) 58%, rgba(26,36,47,0.7) 100%)`,
+    background: `linear-gradient(160deg, rgba(${rgb},${a1}) 0%, rgba(${rgb},${a2}) 100%)`,
     borderColor: `rgba(${rgb},${ab})`,
-    boxShadow: `0 10px 26px -14px rgba(${rgb},${(0.55 * strength).toFixed(2)}), inset 0 0 0 1px rgba(${rgb},${(0.28 * strength).toFixed(2)}), inset 0 1px 0 rgba(255,255,255,0.08)`
+    boxShadow: `inset 0 0 0 1px rgba(${rgb},${(0.12 * strength).toFixed(2)}), inset 0 1px 0 rgba(255,255,255,0.05)`
+  }
+}
+
+// 选中卡片左侧那道 2px 竖条的颜色；「全部」不给竖条，保持纯中性
+function barStyle(rgb, strength = 1) {
+  return {
+    background: `linear-gradient(180deg, rgba(${rgb},${(0.85 * strength).toFixed(2)}), rgba(${rgb},${(0.25 * strength).toFixed(2)}))`
   }
 }
 </script>
@@ -129,19 +128,18 @@ function cardStyle(rgb, strength = 1) {
               ? 'text-valtext'
               : 'border-white/10 bg-valcard text-valmuted hover:border-white/20 hover:bg-valcard2 hover:text-valtext'
           "
-          :style="activeArea === '' ? cardStyle(ALL_RGB, 0.5) : {}"
+          :style="activeArea === '' ? cardStyle(ALL_RGB, 0.55) : {}"
           @click="activeArea = ''"
         >
-          <span
-            class="absolute inset-x-3.5 top-0 h-px"
-            :style="{
-              background: activeArea === ''
-                ? `linear-gradient(90deg, rgba(${ALL_RGB},0.9), transparent)`
-                : 'transparent'
-            }"
-          ></span>
           <span class="flex items-center gap-1.5">
-            <span class="h-1.5 w-1.5 rounded-full bg-white/85"></span>
+            <span
+              class="h-1.5 w-1.5 rounded-full bg-white/85 transition-shadow duration-200"
+              :style="
+                activeArea === ''
+                  ? { boxShadow: '0 0 6px 0 rgba(236,232,225,0.45)' }
+                  : {}
+              "
+            ></span>
             <span class="text-[13px] tracking-wide">全部</span>
           </span>
           <span class="text-[22px] font-bold leading-none tabular-nums text-valtext">{{ list.length }}</span>
@@ -157,29 +155,25 @@ function cardStyle(rgb, strength = 1) {
               ? 'text-valtext'
               : 'border-white/10 bg-valcard text-valmuted hover:border-white/20 hover:bg-valcard2 hover:text-valtext'
           "
-          :style="activeArea === a.name ? cardStyle(AREA_STYLE[a.name]?.rgb || '148,163,184') : {}"
+          :style="activeArea === a.name ? cardStyle(areaRgb(a.name)) : {}"
           @click="pick(a.name)"
         >
+          <!-- 选中时左侧 2px 竖条，比大面积填色更克制，也是主要的识别位 -->
           <span
-            class="absolute inset-x-3.5 top-0 h-px"
-            :style="{
-              background:
-                activeArea === a.name
-                  ? `linear-gradient(90deg, rgba(${AREA_STYLE[a.name]?.rgb || '148,163,184'},0.9), transparent)`
-                  : 'transparent'
-            }"
+            v-if="activeArea === a.name"
+            class="absolute inset-y-0 left-0 w-[2px]"
+            :style="barStyle(areaRgb(a.name))"
           ></span>
           <span class="flex items-center gap-1.5">
             <span
               class="h-1.5 w-1.5 rounded-full transition-shadow duration-200"
-              :class="AREA_STYLE[a.name]?.dot || 'bg-slate-400'"
-              :style="
-                activeArea === a.name
-                  ? {
-                      boxShadow: `0 0 9px 1px rgba(${AREA_STYLE[a.name]?.rgb || '148,163,184'},0.8)`
-                    }
-                  : {}
-              "
+              :style="{
+                background: `rgba(${areaRgb(a.name)},${activeArea === a.name ? 1 : 0.72})`,
+                boxShadow:
+                  activeArea === a.name
+                    ? `0 0 6px 0 rgba(${areaRgb(a.name)},0.5)`
+                    : 'none'
+              }"
             ></span>
             <span class="text-[13px] tracking-wide">{{ a.name }}</span>
           </span>
