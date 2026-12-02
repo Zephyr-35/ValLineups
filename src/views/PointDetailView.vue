@@ -21,6 +21,9 @@ const blocks = [
   { title: '瞄点图', key: 'aimImage' }
 ]
 
+const aimBlock = blocks[2]
+const secondaryBlocks = blocks.slice(0, 2)
+
 // 只有非空图片进入灯箱轮播
 const images = computed(() => {
   const p = point.value
@@ -87,17 +90,38 @@ const notes = computed(() => {
         </p>
       </header>
 
-      <!-- 三张图区块 -->
-      <div class="grid gap-4 sm:grid-cols-3">
-        <div v-for="b in blocks" :key="b.key">
-          <div class="mb-1.5 text-sm text-valmuted">{{ b.title }}</div>
+      <!-- 图片区块：效果图与站位图并排，瞄点图独占整行 -->
+      <div class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div v-for="b in secondaryBlocks" :key="b.key">
+            <div class="mb-1.5 text-sm text-valmuted">{{ b.title }}</div>
+            <ImageBlock
+              :src="point[b.key]"
+              :alt="b.title"
+              :placeholder-text="`暂无${b.title}`"
+              aspect="aspect-video"
+              :clickable="!!point[b.key]"
+              @click="openBlock(b)"
+            />
+          </div>
+        </div>
+
+        <div>
+          <div class="mb-1.5 flex items-baseline gap-2">
+            <span class="text-sm text-valmuted">{{ aimBlock.title }}</span>
+            <span
+              v-if="point[aimBlock.key]"
+              class="text-[11px] text-valmuted opacity-70"
+              >点击可放大查看</span
+            >
+          </div>
           <ImageBlock
-            :src="point[b.key]"
-            :alt="b.title"
-            :placeholder-text="`暂无${b.title}`"
+            :src="point[aimBlock.key]"
+            :alt="aimBlock.title"
+            :placeholder-text="`暂无${aimBlock.title}`"
             aspect="aspect-video"
-            :clickable="!!point[b.key]"
-            @click="openBlock(b)"
+            :clickable="!!point[aimBlock.key]"
+            @click="openBlock(aimBlock)"
           />
         </div>
       </div>
