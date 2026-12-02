@@ -3,7 +3,9 @@ import { RouterLink } from 'vue-router'
 import { imageUrl } from '../data'
 
 const props = defineProps({
-  point: { type: Object, required: true }
+  point: { type: Object, required: true },
+  // 从详情浮层关闭回来时，给刚看过的那张卡打一次高亮
+  flash: { type: Boolean, default: false }
 })
 
 // 区域标签配色：A点红 / B点蓝 / C点绿 / 中路橙 / 其他灰
@@ -19,7 +21,8 @@ const AREA_CLASS = {
 <template>
   <RouterLink
     :to="`/${point.mapId}/${point.agentId}/${point.id}`"
-    class="group block"
+    class="group block rounded-lg"
+    :class="props.flash ? 'card-flash' : ''"
   >
     <div class="relative aspect-[4/3] overflow-hidden rounded-lg bg-valcard2">
       <img

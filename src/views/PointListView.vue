@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import PointCard from '../components/PointCard.vue'
 import { mapById, agentById, pointsByMapAgent } from '../data'
 
@@ -54,6 +54,23 @@ const shown = computed(() =>
 function pick(area) {
   activeArea.value = activeArea.value === area ? '' : area
 }
+
+// 详情浮层关闭时，给刚看过的卡片打一次高亮，回到列表能一眼找到位置
+const route = useRoute()
+const flashId = ref('')
+let flashTimer = null
+watch(
+  () => route.params.pointId,
+  (id, prev) => {
+    if (id) return
+    if (!prev) return
+    flashId.value = prev
+    clearTimeout(flashTimer)
+    flashTimer = setTimeout(() => {
+      flashId.value = ''
+    }, 1600)
+  }
+)
 
 // 选中卡片的填充：区域色低透明度渐变 + 同色描边 + 向下柔光
 // strength 用来压淡「全部」的中性白，避免它比有区域色的卡片更抢眼
@@ -175,7 +192,7 @@ function cardStyle(rgb, strength = 1) {
       v-if="shown.length"
       class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
     >
-      <PointCard v-for="p in shown" :key="p.id" :point="p" />
+      <PointCard v-for="p in shown" :key="p.id" :point="p" :flash="p.id === flashId" />
     </div>
 
     <div
@@ -191,6 +208,9 @@ function cardStyle(rgb, strength = 1) {
     >
       该英雄在这张地图暂无点位
     </div>
+
+    <!-- 点位详情浮层：作为子路由渲染在这里，列表不会被卸载 -->
+    <RouterView />
   </div>
 </template>
 

@@ -65,3 +65,21 @@ img {
   .modal-overlay,
   .modal-panel { animation: none; }
 }
+
+/* 从详情浮层返回列表时，刚看过的那张卡打一次扩散光圈，方便定位 */
+@keyframes cardFlash {
+  0% { box-shadow: 0 0 0 0 rgba(255, 70, 85, 0.75), 0 0 0 0 rgba(255, 70, 85, 0.4); }
+  60% { box-shadow: 0 0 0 4px rgba(255, 70, 85, 0.55), 0 0 0 10px rgba(255, 70, 85, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 70, 85, 0), 0 0 0 0 rgba(255, 70, 85, 0); }
+}
+.card-flash {
+  animation: cardFlash 1.4s ease-out 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-flash { animation: none; }
+}
+
+/* 详情浮层：内容区独立滚动，滚到底不把底页一起拖走 */
+.sheet-scroll {
+  overscroll-behavior: contain;
+}
