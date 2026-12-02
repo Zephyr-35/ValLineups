@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-02T09:53:02+08:00",
+  "updatedAt": "2026-12-02T10:12:32+08:00",
   "maps": [
-    { "id": "reczz28gUk6fxcOV", "name": "亚海悬城", "enName": "Ascent", "coverImage": null },
-    { "id": "reczz28gUk6fxskL", "name": "源工重镇", "enName": "Bind", "coverImage": null },
-    { "id": "reczz28gUk6fze2d", "name": "隐世修所", "enName": "Haven", "coverImage": null },
-    { "id": "reczz28gUk6fy7iF", "name": "森寒冬港", "enName": "Icebox", "coverImage": null },
-    { "id": "reczz28gUk6fwueA", "name": "莲华古城", "enName": "Lotus", "coverImage": null },
-    { "id": "reczz28gUk6fxf39", "name": "霓虹町", "enName": "Split", "coverImage": null }
+    { "id": "reczz28gUk6fxcOV", "name": "亚海悬城", "enName": "Ascent", "inRotation": true, "coverImage": null },
+    { "id": "reczz28gUk6fxskL", "name": "源工重镇", "enName": "Bind", "inRotation": false, "coverImage": null },
+    { "id": "reczz28gUk6fze2d", "name": "隐世修所", "enName": "Haven", "inRotation": false, "coverImage": null },
+    { "id": "reczz28gUk6fy7iF", "name": "森寒冬港", "enName": "Icebox", "inRotation": false, "coverImage": null },
+    { "id": "reczz28gUk6fwueA", "name": "莲华古城", "enName": "Lotus", "inRotation": false, "coverImage": null },
+    { "id": "reczz28gUk6fxf39", "name": "霓虹町", "enName": "Split", "inRotation": false, "coverImage": null }
   ],
   "agents": [
     { "id": "reczz28gUkGlKGnx", "name": "蝰蛇", "mapId": "reczz28gUk6fxcOV", "role": "控场", "coverImage": null },
