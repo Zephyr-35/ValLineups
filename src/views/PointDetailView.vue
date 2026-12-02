@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import ImageBlock from '../components/ImageBlock.vue'
 import Lightbox from '../components/Lightbox.vue'
+import PointNote from '../components/PointNote.vue'
 import { mapById, agentById, pointById } from '../data'
 
 const props = defineProps({
@@ -15,10 +16,11 @@ const map = computed(() => mapById(props.mapId))
 const agent = computed(() => agentById(props.agentId))
 const point = computed(() => pointById(props.pointId))
 
+// 每张图自带一条说明：效果图没有，站位图贴站位说明，瞄点图贴瞄点说明
 const blocks = [
-  { title: '效果图', key: 'effectImage' },
-  { title: '站位图', key: 'stanceImage' },
-  { title: '瞄点图', key: 'aimImage' }
+  { title: '效果图', key: 'effectImage', noteKey: '' },
+  { title: '站位图', key: 'stanceImage', noteKey: 'stanceNote' },
+  { title: '瞄点图', key: 'aimImage', noteKey: 'aimNote' }
 ]
 
 const aimBlock = blocks[2]
@@ -45,15 +47,10 @@ function openBlock(block) {
   }
 }
 
-const notes = computed(() => {
+function noteOf(block) {
   const p = point.value
-  if (!p) return []
-  return [
-    { title: '站位说明', value: p.stanceNote },
-    { title: '瞄点说明', value: p.aimNote },
-    { title: '备注', value: p.note }
-  ]
-})
+  return block.noteKey && p ? p[block.noteKey] || '' : ''
+}
 </script>
 
 <template>
@@ -90,11 +87,16 @@ const notes = computed(() => {
         </p>
       </header>
 
-      <!-- 图片区块：效果图与站位图并排，瞄点图独占整行 -->
+      <!-- 图片区块：效果图与站位图并排，瞄点图独占整行；说明贴在各自图片上方 -->
       <div class="space-y-4">
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid items-start gap-4 sm:grid-cols-2">
           <div v-for="b in secondaryBlocks" :key="b.key">
-            <div class="mb-1.5 text-sm text-valmuted">{{ b.title }}</div>
+            <div class="mb-1.5">
+              <div class="flex items-baseline gap-2 text-sm text-valmuted">
+                <span>{{ b.title }}</span>
+              </div>
+              <PointNote :text="noteOf(b)" />
+            </div>
             <ImageBlock
               :src="point[b.key]"
               :alt="b.title"
@@ -107,13 +109,16 @@ const notes = computed(() => {
         </div>
 
         <div>
-          <div class="mb-1.5 flex items-baseline gap-2">
-            <span class="text-sm text-valmuted">{{ aimBlock.title }}</span>
-            <span
-              v-if="point[aimBlock.key]"
-              class="text-[11px] text-valmuted opacity-70"
-              >点击可放大查看</span
-            >
+          <div class="mb-1.5">
+            <div class="flex items-baseline gap-2 text-sm text-valmuted">
+              <span>{{ aimBlock.title }}</span>
+              <span
+                v-if="point[aimBlock.key]"
+                class="text-[11px] text-valmuted opacity-70"
+                >点击可放大查看</span
+              >
+            </div>
+            <PointNote :text="noteOf(aimBlock)" />
           </div>
           <ImageBlock
             :src="point[aimBlock.key]"
@@ -126,18 +131,12 @@ const notes = computed(() => {
         </div>
       </div>
 
-      <!-- 文字说明区 -->
-      <div class="mt-6 space-y-3">
-        <section
-          v-for="n in notes"
-          :key="n.title"
-          class="rounded-lg bg-valcard p-4"
-        >
-          <h3 class="mb-1 text-xs tracking-wider text-valmuted">
-            {{ n.title }}
-          </h3>
+      <!-- 备注：整条点位的补充，不属于某一张图 -->
+      <div v-if="point.note" class="mt-6">
+        <section class="rounded-lg bg-valcard p-4">
+          <h3 class="mb-1 text-xs tracking-wider text-valmuted">备注</h3>
           <p class="whitespace-pre-wrap text-sm leading-relaxed text-valtext">
-            {{ n.value || '—' }}
+            {{ point.note }}
           </p>
         </section>
       </div>
