@@ -104,6 +104,31 @@ img {
   overscroll-behavior: contain;
 }
 
+/* 英雄选择卡片：入场时逐张浮现（延迟由模板里的 animationDelay 给） */
+@keyframes heroCardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-card {
+  animation: heroCardIn 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-card { animation: none; }
+}
+
+/* 弹窗底部提示：手机端约 10px。9px 会被微信最小字号兜底，所以写 13px 再 zoom */
+.hint-text {
+  font-size: 13px;
+  zoom: 0.78;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+@supports not (zoom: 1) {
+  .hint-text {
+    font-size: 10px;
+  }
+}
+
 /* 图片内的说明浮层：手机一行、桌面两行，溢出时显示「展开」 */
 .note-clamp {
   display: -webkit-box;
