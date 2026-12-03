@@ -116,3 +116,28 @@ img {
     -webkit-line-clamp: 2;
   }
 }
+
+/* 详情页图内说明：手机端复刻「桌面缩放到手机」的一行极小标注 */
+.pill-text {
+  font-size: 6px;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .pill-text {
+    font-size: 11px;
+    line-height: 1.625;
+    letter-spacing: 0;
+    white-space: pre-wrap;
+  }
+}
+/* 手机端不要行数截断，靠 nowrap + overflow 直接裁掉尾部 */
+@media (max-width: 639px) {
+  .pill-text.note-clamp {
+    display: block;
+    -webkit-line-clamp: unset;
+  }
+}
+
