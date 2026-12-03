@@ -60,7 +60,7 @@ function dotStyle(area) {
 
       <span
         v-if="point.area"
-        class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded bg-black/50 px-2 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-sm"
+        class="absolute left-1.5 top-1.5 inline-flex items-center gap-1.5 rounded bg-black/50 px-1.5 py-0.5 text-[10px] font-medium text-white/90 backdrop-blur-sm sm:left-2 sm:top-2 sm:px-2 sm:text-[11px]"
         :style="badgeStyle()"
       >
         <span class="h-[5px] w-[5px] shrink-0 rounded-full" :style="dotStyle(point.area)"></span>
@@ -68,12 +68,12 @@ function dotStyle(area) {
       </span>
 
       <div
-        class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3"
+        class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2 sm:p-3"
       >
-        <div class="text-sm font-semibold leading-tight text-valtext">
+        <div class="truncate text-[11px] font-semibold leading-tight text-valtext sm:text-sm">
           {{ point.name }}
         </div>
-        <div v-if="point.skill" class="mt-0.5 text-[11px] text-valmuted">
+        <div v-if="point.skill" class="mt-0.5 truncate text-[10px] text-valmuted sm:text-[11px]">
           {{ point.skill }}
         </div>
       </div>

@@ -232,17 +232,17 @@ function onKey(e) {
         <template v-if="point">
           <header class="mb-3 sm:mb-5">
             <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-[17px] font-bold leading-tight text-valtext sm:text-2xl">
+              <h1 class="text-[15px] font-bold leading-tight text-valtext sm:text-2xl">
                 {{ point.name }}
               </h1>
               <span
                 v-if="point.area"
-                class="rounded-full px-1.5 py-0.5 text-[10px] font-medium sm:px-2 sm:text-[11px]"
+                class="rounded-full px-1.5 py-0.5 text-[9px] font-medium sm:px-2 sm:text-[11px]"
                 :style="areaTagStyle"
                 >{{ point.area }}</span
               >
             </div>
-            <p v-if="point.skill" class="mt-1 text-[13px] text-valmuted sm:text-sm">
+            <p v-if="point.skill" class="mt-1 text-[11px] text-valmuted sm:text-sm">
               技能：{{ point.skill }}
             </p>
           </header>
@@ -251,7 +251,7 @@ function onKey(e) {
           <div class="space-y-3 sm:space-y-4">
             <div class="grid grid-cols-2 items-start gap-2.5 sm:gap-4">
               <div v-for="b in secondaryBlocks" :key="b.key">
-                <div class="mb-1 flex items-baseline gap-2 text-[11px] text-valmuted sm:mb-1.5 sm:text-sm">
+                <div class="mb-1 flex items-baseline gap-2 text-[10px] text-valmuted sm:mb-1.5 sm:text-sm">
                   <span>{{ b.title }}</span>
                 </div>
                 <div class="relative">
@@ -269,11 +269,11 @@ function onKey(e) {
             </div>
 
             <div>
-              <div class="mb-1 flex items-baseline gap-2 text-[11px] text-valmuted sm:mb-1.5 sm:text-sm">
+              <div class="mb-1 flex items-baseline gap-2 text-[10px] text-valmuted sm:mb-1.5 sm:text-sm">
                 <span>{{ aimBlock.title }}</span>
                 <span
                   v-if="point[aimBlock.key]"
-                  class="text-[10px] text-valmuted opacity-70 sm:text-[11px]"
+                  class="text-[9px] text-valmuted opacity-70 sm:text-[11px]"
                   >点击可放大查看</span
                 >
               </div>

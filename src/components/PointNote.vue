@@ -51,7 +51,7 @@ function toggle(e) {
       ref="el"
       class="whitespace-pre-wrap leading-snug sm:leading-relaxed"
       :class="[
-        variant === 'pill' ? 'text-[10px] text-white/90 sm:text-[11px]' : 'text-xs text-valmuted',
+        variant === 'pill' ? 'text-[9px] text-white/90 sm:text-[11px]' : 'text-xs text-valmuted',
         { 'note-clamp': !expanded }
       ]"
     >
