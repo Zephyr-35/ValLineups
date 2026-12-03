@@ -160,7 +160,8 @@ function onKey(e) {
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M15 18l-6-6 6-6"></path>
+              <path d="M19 12H5"></path>
+              <path d="M12 5l-7 7 7 7"></path>
             </svg>
           </span>
           <span class="hidden text-[12px] sm:inline">返回列表</span>
@@ -175,7 +176,7 @@ function onKey(e) {
           >
         </div>
 
-        <div class="flex shrink-0 items-center gap-2">
+        <div class="ml-1 flex shrink-0 items-center gap-2 border-l border-white/10 pl-2">
           <button
             type="button"
             class="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 sm:h-8 sm:w-8 text-valmuted transition hover:bg-white/10 hover:text-valaccent2 disabled:cursor-not-allowed disabled:opacity-25 disabled:hover:bg-white/5 disabled:hover:text-valmuted"
