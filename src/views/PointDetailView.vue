@@ -135,7 +135,7 @@ function onKey(e) {
 </script>
 
 <template>
-  <div class="modal-overlay fixed inset-x-0 bottom-0 top-[57px] z-40 flex flex-col bg-valbg">
+  <div class="modal-overlay fixed inset-x-0 bottom-0 top-[69px] z-40 flex flex-col bg-valbg sm:top-[57px]">
     <!-- 常驻操作条：返回列表 / 当前点位 / 上一个·下一个 -->
     <div class="relative shrink-0 bg-valbg">
       <div class="mx-auto flex h-12 w-full max-w-content items-center gap-2 px-3 sm:h-14 sm:gap-3 sm:px-6">
