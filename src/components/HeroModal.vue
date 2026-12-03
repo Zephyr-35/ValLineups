@@ -84,11 +84,8 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="px-4 pt-3">
-          <div class="mb-2.5 flex items-center justify-between px-1">
+          <div class="mb-2.5 flex items-center px-1">
             <span class="text-xs tracking-wider text-valmuted">选择英雄</span>
-            <span v-if="agents.length" class="rounded-full border border-white/10 px-2 py-0.5 text-[11px] text-valmuted">
-              {{ agents.length }} 名特工
-            </span>
           </div>
 
           <div v-if="agents.length" class="grid grid-cols-3 gap-2.5">
@@ -126,12 +123,8 @@ onBeforeUnmount(() => {
           <div v-else class="py-10 text-center text-valmuted">
             该地图暂未配置英雄
           </div>
-
-          <div v-if="agents.length" class="hint-text mt-3 text-center text-valmuted">
-            点击特工查看该地图点位
-          </div>
         </div>
-        <div class="h-4"></div>
+        <div class="h-5"></div>
       </div>
     </div>
   </Teleport>
