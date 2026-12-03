@@ -119,9 +119,9 @@ img {
 
 /* 详情页图内说明：手机端复刻「桌面缩放到手机」的一行极小标注 */
 .pill-text {
-  font-size: 6px;
+  font-size: 4px;
   line-height: 1.25;
-  letter-spacing: 0.2px;
+  letter-spacing: 0;
   white-space: nowrap;
   overflow: hidden;
 }

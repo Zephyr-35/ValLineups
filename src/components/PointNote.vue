@@ -11,25 +11,8 @@ const expanded = ref(false)
 const overflow = ref(false)
 const el = ref(null)
 
-// 手机端胶囊是一行极小的「图1 式」标注：先按 6px 排，放不下再降到 5px
-function fitPill() {
-  if (props.variant !== 'pill' || !el.value) return
-  if (!window.matchMedia('(max-width: 639px)').matches) {
-    el.value.style.fontSize = ''
-    return
-  }
-  el.value.style.fontSize = '6px'
-  requestAnimationFrame(() => {
-    if (!el.value) return
-    if (el.value.scrollWidth > el.value.clientWidth + 1) el.value.style.fontSize = '5px'
-  })
-}
-
 function measure() {
-  if (props.variant === 'pill') {
-    fitPill()
-    return
-  }
+  if (props.variant === 'pill') return
   if (!el.value || expanded.value) return
   overflow.value = el.value.scrollHeight > el.value.clientHeight + 2
 }
