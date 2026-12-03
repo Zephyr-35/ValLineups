@@ -114,12 +114,10 @@ function barStyle(rgb, strength = 1) {
       </p>
     </div>
 
-    <!-- 区域筛选卡片：通栏单独一行，左边缘与卡片网格对齐，底部一条细线收口 -->
-    <div
-      v-if="areaCounts.length > 1"
-      class="mb-5 overflow-x-auto border-b border-white/8 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      <div class="flex gap-2.5">
+    <!-- 区域筛选卡片：通栏单独一行，左边缘与卡片网格对齐，底部用一条两端淡出的柔光带收口 -->
+    <div v-if="areaCounts.length > 1" class="mb-5">
+      <div class="overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div class="flex gap-2.5">
         <button
           type="button"
           class="group relative flex h-[70px] w-[104px] sm:h-[76px] sm:w-[118px] shrink-0 flex-col justify-between overflow-hidden rounded-xl border px-3.5 py-3 text-left transition-all duration-200"
@@ -179,7 +177,11 @@ function barStyle(rgb, strength = 1) {
           </span>
           <span class="text-[22px] font-bold leading-none tabular-nums text-valtext">{{ a.count }}</span>
         </button>
+        </div>
       </div>
+
+      <!-- 收口柔光带：3px 逻辑高（避免 720 视口下 1px 塌成次像素），两端淡出 -->
+      <div class="rule-fade"></div>
     </div>
 
     <div

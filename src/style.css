@@ -185,3 +185,17 @@ img {
   }
 }
 
+/* 筛选区与点位网格之间的收口带：不再用 1px border（720 视口下会塌成 0.55px 次像素，
+   渲染出来是一条发脏的灰缝），改成 3px 逻辑高的低透明度渐变，两端淡出到全透明。 */
+.rule-fade {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.09) 22%,
+    rgba(255, 255, 255, 0.09) 78%,
+    transparent 100%
+  );
+}
+
+
