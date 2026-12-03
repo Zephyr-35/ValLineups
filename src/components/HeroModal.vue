@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onBeforeUnmount } from 'vue'
+import { onMounted, onBeforeUnmount } from 'vue'
 import { imageUrl } from '../data'
 
 const props = defineProps({
@@ -8,9 +8,8 @@ const props = defineProps({
 })
 const emit = defineEmits(['close', 'select'])
 
-// 人数少的图（2/4 人）用两列大卡，3 人或 5 人以上用三列，避免出现孤零零的单卡行
-const cols = computed(() => (props.agents.length === 2 || props.agents.length === 4 ? 2 : 3))
-const gridStyle = computed(() => ({ gridTemplateColumns: `repeat(${cols.value}, minmax(0, 1fr))` }))
+// 卡片尺寸只跟列宽走，不跟人数走：永远是 3 列，
+// 这样 2 人或 4 人时头像不会被放大铺满（方案 B，允许行尾留空）。
 
 // 角色配色：决斗红、先锋琥珀、控场紫、哨卫青绿，其余走中性灰
 const ROLE_COLORS = {
@@ -92,7 +91,7 @@ onBeforeUnmount(() => {
             </span>
           </div>
 
-          <div v-if="agents.length" class="grid gap-2.5" :style="gridStyle">
+          <div v-if="agents.length" class="grid grid-cols-3 gap-2.5">
             <button
               v-for="(a, i) in agents"
               :key="a.id"
