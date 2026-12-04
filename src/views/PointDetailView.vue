@@ -53,8 +53,8 @@ function backToList() {
 
 // 每张图自带一条说明：效果图没有，站位图贴站位说明，瞄点图贴瞄点说明
 const secondaryBlocks = [
-  { title: '效果图', key: 'effectImage' },
-  { title: '站位图', key: 'stanceImage' }
+  { title: '效果图', key: 'effectImage', noteKey: '' },
+  { title: '站位图', key: 'stanceImage', noteKey: 'stanceNote' }
 ]
 
 // 瞄点图可能一张点位挂多张：统一按顺序竖排，不并排
@@ -89,7 +89,7 @@ function openSrc(src) {
 
 function noteOf(block) {
   const p = point.value
-  return p ? p[block.key] || '' : ''
+  return block.noteKey && p ? p[block.noteKey] || '' : ''
 }
 
 // 区域色统一取自 src/config/areas.js，和列表页筛选卡是同一份色值。
