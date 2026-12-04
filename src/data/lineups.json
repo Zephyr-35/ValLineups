@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T11:44:26+08:00",
+  "updatedAt": "2026-12-04T12:02:19+08:00",
   "maps": [
     {
       "id": "reczz28gUk6fxcOV",
@@ -131,7 +131,7 @@
       "mapId": "reczz28gUk6fxskL",
       "mapIds": [
         "reczz28gUk6fxskL",
-        "reczz28gUk6fze2d"
+        "reczz28gVteN9awO"
       ],
       "role": "控场",
       "coverImage": "/images/reczz28gWUrtbzy2_agent.webp",
@@ -468,7 +468,7 @@
     },
     {
       "id": "reczz28hIuxRzARP",
-      "name": "A点默认包-站A大远点",
+      "name": "A点默认包-约7.5秒-站A大远点",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -479,11 +479,11 @@
       "aimImage": "/images/reczz28hIuxRzARP_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "【跳投】砖缝中间位置，跳投！！",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hIvWMPdwq",
-      "name": "A点默认包-站A大近点",
+      "name": "A点默认包-约7.5秒-站A大近点",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -494,11 +494,11 @@
       "aimImage": "/images/reczz28hIvWMPdwq_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "Q技能火焰尖尖对准，直接释放",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hIvWwEngl",
-      "name": "A点默认包-站A大小",
+      "name": "A点默认包-约7.7秒-站A小",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -509,11 +509,11 @@
       "aimImage": "/images/reczz28hIvWwEngl_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "Q技能火焰尖尖对准，直接释放",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hIvXSc23O",
-      "name": "A点默认包-站A管道",
+      "name": "A点默认包-约2.9秒-站A管道",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -524,11 +524,11 @@
       "aimImage": "/images/reczz28hIvXSc23O_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "瞄准窗户与箱子的交界点，直接释放",
-      "note": null
+      "note": "可听见滴包再放，但有概率被强拆一半"
     },
     {
       "id": "reczz28hJ9N8tsCN",
-      "name": "A点默认包-站CT",
+      "name": "A点默认包-约8.8秒-站CT",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -539,11 +539,11 @@
       "aimImage": "/images/reczz28hJ9N8tsCN_aim.webp",
       "stanceNote": "抵住小门中间",
       "aimNote": "Q和E技能中间的横线的左端对准，直接释放",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hJ9OYiIi2",
-      "name": "A点默认包-站CT",
+      "name": "A点默认包--约7.9秒站CT",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -554,11 +554,11 @@
       "aimImage": "/images/reczz28hJ9OYiIi2_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "Q技能指示器上的点对准屋檐上的凸点（游戏中很明显），直接释放",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hJ9PgBoEE",
-      "name": "A点木箱角落包-站管道",
+      "name": "A点木箱角落包-约2秒-站管道",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -569,11 +569,11 @@
       "aimImage": "/images/reczz28hJ9PgBoEE_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "瞄准窗户，直接释放",
-      "note": null
+      "note": "可听见滴包再放，速度很快"
     },
     {
       "id": "reczz28hJ9QEMW6Y",
-      "name": "A点左墙包-站A小",
+      "name": "A点左墙包-约1.8秒-站A小",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -584,11 +584,11 @@
       "aimImage": "/images/reczz28hJ9QEMW6Y_aim.webp",
       "stanceNote": "框内区域均可，容错很高",
       "aimNote": "瞄准砖缝，直接释放",
-      "note": null
+      "note": "可听见滴包再放，速度很快"
     },
     {
       "id": "reczz28hJM908gq9",
-      "name": "B点开放包-站B大",
+      "name": "B点开放包-约2.6秒-站B大",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -599,11 +599,11 @@
       "aimImage": "/images/reczz28hJM908gq9_aim.webp",
       "stanceNote": "抵住木条",
       "aimNote": "瞄准瞄点，直接释放",
-      "note": null
+      "note": "可听见滴包再放，但有概率被强拆一半"
     },
     {
       "id": "reczz28hJM9bSzIz",
-      "name": "B点开放包-站B大远点",
+      "name": "B点开放包-约7.7秒-站B大远点",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -614,11 +614,11 @@
       "aimImage": "/images/reczz28hJM9bSzIz_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "护甲的右上角对准屋檐的右上角，直接释放",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hJMAD6zuj",
-      "name": "B点开放包-站中路",
+      "name": "B点开放包-约7.4秒-站中路",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -629,11 +629,11 @@
       "aimImage": "/images/reczz28hJMAD6zuj_aim.webp",
       "stanceNote": "抵住标点这块砖的中间",
       "aimNote": "瞄准屋檐左上角角落，低容错，需练习",
-      "note": "低容错，需练习"
+      "note": "低容错，需练习。建议配合大招使用"
     },
     {
       "id": "reczz28hJMAuY5KN",
-      "name": "B点开放包-站中路",
+      "name": "B点开放包-约7.9秒-站中路",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -644,11 +644,11 @@
       "aimImage": "/images/reczz28hJMAuY5KN_aim.webp",
       "stanceNote": "抵住右边门框",
       "aimNote": "Q技能火焰尖尖对准阀门中间",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hJMBXnfh8",
-      "name": "B点开放包-站CT",
+      "name": "B点开放包-约7.7秒-站CT",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -659,11 +659,11 @@
       "aimImage": "/images/reczz28hJMBXnfh8_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "Q技能指示器左端对准晶刺尖端",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hJMCFiECT",
-      "name": "B点开放包-站B二楼",
+      "name": "B点开放包-约2.3秒-站B二楼",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -674,11 +674,11 @@
       "aimImage": "/images/reczz28hJMCFiECT_aim.webp",
       "stanceNote": "抵住角落，蹲下",
       "aimNote": "【蹲下】，瞄准木框与地板交界的右下角，直接释放",
-      "note": null
+      "note": "可听见滴包再放，速度很快"
     },
     {
       "id": "reczz28hJvq4ZFFX",
-      "name": "B点安全包-站B大",
+      "name": "B点安全包-约8.2秒-站B大",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -689,11 +689,11 @@
       "aimImage": "/images/reczz28hJvq4ZFFX_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "比较复杂，不会描述，自行体会",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hJvqm1aof",
-      "name": "B点安全包-站中路",
+      "name": "B点安全包-约6.8秒-站中路",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -704,11 +704,11 @@
       "aimImage": "/images/reczz28hJvqm1aof_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "Q技能火焰尖尖对准字母H的横杠中间",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hJzIQfpLu",
-      "name": "B点B小包-站B大",
+      "name": "B点B小包-约6.9秒-站B大",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
@@ -719,11 +719,11 @@
       "aimImage": "/images/reczz28hJzIQfpLu_aim.webp",
       "stanceNote": "抵住角落",
       "aimNote": "E技能图标左侧小点对准屋檐夹角",
-      "note": null
+      "note": "建议配合大招使用"
     },
     {
       "id": "reczz28hJzJ6bATT",
-      "name": "B点B小包-站中路",
+      "name": "B点B小包-约8.1秒-站中路",
       "mapId": "reczz28gVteN9awO",
       "agentId": "reczz28gWUrtbzy2",
       "side": null,
