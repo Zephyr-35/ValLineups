@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T13:23:05+08:00",
+  "updatedAt": "2026-12-04T14:32:17+08:00",
   "maps": [
     {
       "id": "reczz28gUk6fxcOV",
@@ -887,6 +887,101 @@
       "stanceNote": "抵住角落",
       "aimNote": "E技能图标左侧小点对准晶刺尖端",
       "note": "建议先用Z标点，再用图标点覆盖标点，这样不容易描错，这个点容错较低"
+    },
+    {
+      "id": "reczz28hMnTsV6Bg",
+      "name": "A点世界包-约4秒-站A大",
+      "mapId": "reczz28gVteN9awO",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": null,
+      "area": "A点",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28hMnTsV6Bg_effect.webp",
+      "stanceImage": "/images/reczz28hMnTsV6Bg_stance.webp",
+      "aimImage": "/images/reczz28hMnTsV6Bg_aim.webp",
+      "aimImages": [
+        "/images/reczz28hMnTsV6Bg_aim.webp",
+        "/images/reczz28hMnTsV6Bg_aim2.webp"
+      ],
+      "stanceNote": "抵住角落",
+      "aimNote": "【蹲下】瞄准砖块中间，蹲下直接释放",
+      "note": null
+    },
+    {
+      "id": "reczz28hMu1q2dqV",
+      "name": "A点世界包-约2秒-站CT",
+      "mapId": "reczz28gVteN9awO",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": null,
+      "area": "A点",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28hMu1q2dqV_effect.webp",
+      "stanceImage": "/images/reczz28hMu1q2dqV_stance.webp",
+      "aimImage": "/images/reczz28hMu1q2dqV_aim.webp",
+      "aimImages": [
+        "/images/reczz28hMu1q2dqV_aim.webp",
+        "/images/reczz28hMu1q2dqV_aim2.webp"
+      ],
+      "stanceNote": "抵住墙壁",
+      "aimNote": "【蹲下】瞄准水管上方靠近右侧墙壁位置，直接释放",
+      "note": "可听见滴包再放，速度很快"
+    },
+    {
+      "id": "reczz28hN02YqsdM",
+      "name": "B点安全包-约2.5秒-站B大",
+      "mapId": "reczz28gVteN9awO",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": null,
+      "area": "B点",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28hN02YqsdM_effect.webp",
+      "stanceImage": "/images/reczz28hN02YqsdM_stance.webp",
+      "aimImage": "/images/reczz28hN02YqsdM_aim.webp",
+      "aimImages": [
+        "/images/reczz28hN02YqsdM_aim.webp",
+        "/images/reczz28hN02YqsdM_aim2.webp"
+      ],
+      "stanceNote": "抵住角落",
+      "aimNote": "瞄准这条砖缝最右部分，直接释放",
+      "note": "可听见滴包再放，速度很快"
+    },
+    {
+      "id": "reczz28hN6IXIhmH",
+      "name": "B点安全包-约8秒-站中路",
+      "mapId": "reczz28gVteN9awO",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": null,
+      "area": "B点",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28hN6IXIhmH_effect.webp",
+      "stanceImage": "/images/reczz28hN6IXIhmH_stance.webp",
+      "aimImage": "/images/reczz28hN6IXIhmH_aim.webp",
+      "aimImages": [
+        "/images/reczz28hN6IXIhmH_aim.webp",
+        "/images/reczz28hN6IXIhmH_aim2.webp"
+      ],
+      "stanceNote": "抵住角落",
+      "aimNote": "Q技能火焰尖尖对准棕色布条右下角",
+      "note": "建议配合大招使用"
+    },
+    {
+      "id": "reczz28hNAfpAVIp",
+      "name": "B点安全包&B小包-约2.5秒-站B小",
+      "mapId": "reczz28gVteN9awO",
+      "agentId": "reczz28gWUrtbzy2",
+      "side": null,
+      "area": "B点",
+      "skill": "Q燃烧弹",
+      "effectImage": "/images/reczz28hNAfpAVIp_effect.webp",
+      "stanceImage": "/images/reczz28hNAfpAVIp_stance.webp",
+      "aimImage": "/images/reczz28hNAfpAVIp_aim.webp",
+      "aimImages": [
+        "/images/reczz28hNAfpAVIp_aim.webp",
+        "/images/reczz28hNAfpAVIp_aim2.webp"
+      ],
+      "stanceNote": "框内位置均可，容错很高",
+      "aimNote": "瞄准窗户左上角，直接释放",
+      "note": "可听见滴包再放，速度很快"
     }
   ]
 }
