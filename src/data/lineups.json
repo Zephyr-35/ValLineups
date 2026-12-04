@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:14:11+08:00",
+  "updatedAt": "2026-12-04T13:23:05+08:00",
   "maps": [
     {
       "id": "reczz28gUk6fxcOV",
@@ -178,7 +178,8 @@
       "stanceImage": "/images/reczz28ghcad8lX2_stance.webp",
       "aimImage": "/images/reczz28ghcad8lX2_aim.webp",
       "aimImages": [
-        "/images/reczz28ghcad8lX2_aim.webp"
+        "/images/reczz28ghcad8lX2_aim.webp",
+        "/images/reczz28ghcad8lX2_aim2.webp"
       ],
       "stanceNote": "站在椅子上，能看见瞄点的位置均可，容错很高",
       "aimNote": "车头右上角位置，直接释放",
@@ -196,7 +197,8 @@
       "stanceImage": "/images/reczz28ghulxZ7et_stance.webp",
       "aimImage": "/images/reczz28ghulxZ7et_aim.webp",
       "aimImages": [
-        "/images/reczz28ghulxZ7et_aim.webp"
+        "/images/reczz28ghulxZ7et_aim.webp",
+        "/images/reczz28ghulxZ7et_aim2.webp"
       ],
       "stanceNote": "抵住箱子",
       "aimNote": "准心叶子尖，直接释放",
@@ -214,7 +216,8 @@
       "stanceImage": "/images/reczz28ghvSe68zi_stance.webp",
       "aimImage": "/images/reczz28ghvSe68zi_aim.webp",
       "aimImages": [
-        "/images/reczz28ghvSe68zi_aim.webp"
+        "/images/reczz28ghvSe68zi_aim.webp",
+        "/images/reczz28ghvSe68zi_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "瞄准房顶向右一点，直接释放",
@@ -232,7 +235,8 @@
       "stanceImage": "/images/reczz28ghzewXSF6_stance.webp",
       "aimImage": "/images/reczz28ghzewXSF6_aim.webp",
       "aimImages": [
-        "/images/reczz28ghzewXSF6_aim.webp"
+        "/images/reczz28ghzewXSF6_aim.webp",
+        "/images/reczz28ghzewXSF6_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "瞄准电线与楼房交界处，直接释放",
@@ -250,7 +254,8 @@
       "stanceImage": "/images/reczz28giJfZQs09_stance.webp",
       "aimImage": "/images/reczz28giJfZQs09_aim.webp",
       "aimImages": [
-        "/images/reczz28giJfZQs09_aim.webp"
+        "/images/reczz28giJfZQs09_aim.webp",
+        "/images/reczz28giJfZQs09_aim2.webp"
       ],
       "stanceNote": "抵住角落，蹲下",
       "aimNote": "【蹲下】瞄准窗户最外围边框的转角处，直接释放",
@@ -268,7 +273,8 @@
       "stanceImage": "/images/reczz28gifJycf11_stance.webp",
       "aimImage": "/images/reczz28gifJycf11_aim.webp",
       "aimImages": [
-        "/images/reczz28gifJycf11_aim.webp"
+        "/images/reczz28gifJycf11_aim.webp",
+        "/images/reczz28gifJycf11_aim2.webp"
       ],
       "stanceNote": "框内位置均可，容错很高",
       "aimNote": "屋檐铁条下延伸处即可，容错高，直接释放",
@@ -286,7 +292,8 @@
       "stanceImage": "/images/reczz28giks5CFTY_stance.webp",
       "aimImage": "/images/reczz28giks5CFTY_aim.webp",
       "aimImages": [
-        "/images/reczz28giks5CFTY_aim.webp"
+        "/images/reczz28giks5CFTY_aim.webp",
+        "/images/reczz28giks5CFTY_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "瞄准车厢右上角，直接释放",
@@ -304,7 +311,8 @@
       "stanceImage": "/images/reczz28gjCHZvzTm_stance.webp",
       "aimImage": "/images/reczz28gjCHZvzTm_aim.webp",
       "aimImages": [
-        "/images/reczz28gjCHZvzTm_aim.webp"
+        "/images/reczz28gjCHZvzTm_aim.webp",
+        "/images/reczz28gjCHZvzTm_aim2.webp"
       ],
       "stanceNote": "抵住木箱，注意不要顶太过，顶太过会顶上去，能看见瞄点即可",
       "aimNote": "E技能图标右侧白点对准铁条末端，直接释放",
@@ -322,7 +330,8 @@
       "stanceImage": "/images/reczz28gjG6GCEwG_stance.webp",
       "aimImage": "/images/reczz28gjG6GCEwG_aim.webp",
       "aimImages": [
-        "/images/reczz28gjG6GCEwG_aim.webp"
+        "/images/reczz28gjG6GCEwG_aim.webp",
+        "/images/reczz28gjG6GCEwG_aim2.webp"
       ],
       "stanceNote": "抵住电线",
       "aimNote": "瞄准三角形右上角，直接释放",
@@ -340,7 +349,8 @@
       "stanceImage": "/images/reczz28gjJkEF8dh_stance.webp",
       "aimImage": "/images/reczz28gjJkEF8dh_aim.webp",
       "aimImages": [
-        "/images/reczz28gjJkEF8dh_aim.webp"
+        "/images/reczz28gjJkEF8dh_aim.webp",
+        "/images/reczz28gjJkEF8dh_aim2.webp"
       ],
       "stanceNote": "抵住布条，蹲下",
       "aimNote": "【蹲下】瞄准两条黄条交界处，直接释放",
@@ -358,7 +368,8 @@
       "stanceImage": "/images/reczz28gjNM7ueSj_stance.webp",
       "aimImage": "/images/reczz28gjNM7ueSj_aim.webp",
       "aimImages": [
-        "/images/reczz28gjNM7ueSj_aim.webp"
+        "/images/reczz28gjNM7ueSj_aim.webp",
+        "/images/reczz28gjNM7ueSj_aim2.webp"
       ],
       "stanceNote": "框内这一片均可，容错高",
       "aimNote": "瞄准三角形左上角，直接释放",
@@ -376,7 +387,8 @@
       "stanceImage": "/images/reczz28gjQWgAk4A_stance.webp",
       "aimImage": "/images/reczz28gjQWgAk4A_aim.webp",
       "aimImages": [
-        "/images/reczz28gjQWgAk4A_aim.webp"
+        "/images/reczz28gjQWgAk4A_aim.webp",
+        "/images/reczz28gjQWgAk4A_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "瞄准叶子尖，直接释放",
@@ -394,7 +406,8 @@
       "stanceImage": "/images/reczz28gjcVydlCN_stance.webp",
       "aimImage": "/images/reczz28gjcVydlCN_aim.webp",
       "aimImages": [
-        "/images/reczz28gjcVydlCN_aim.webp"
+        "/images/reczz28gjcVydlCN_aim.webp",
+        "/images/reczz28gjcVydlCN_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "这一块白色小三角下半部分都可以，容错很高，直接释放",
@@ -412,7 +425,8 @@
       "stanceImage": "/images/reczz28gjicUYAgR_stance.webp",
       "aimImage": "/images/reczz28gjicUYAgR_aim.webp",
       "aimImages": [
-        "/images/reczz28gjicUYAgR_aim.webp"
+        "/images/reczz28gjicUYAgR_aim.webp",
+        "/images/reczz28gjicUYAgR_aim2.webp"
       ],
       "stanceNote": "抵住石头",
       "aimNote": "火焰尖尖瞄准木架顶部，直接释放",
@@ -430,7 +444,8 @@
       "stanceImage": "/images/reczz28gjkjIFJPi_stance.webp",
       "aimImage": "/images/reczz28gjkjIFJPi_aim.webp",
       "aimImages": [
-        "/images/reczz28gjkjIFJPi_aim.webp"
+        "/images/reczz28gjkjIFJPi_aim.webp",
+        "/images/reczz28gjkjIFJPi_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "瞄准窗沿上方的木条，直接释放",
@@ -448,7 +463,8 @@
       "stanceImage": "/images/reczz28gjqQTYiC2_stance.webp",
       "aimImage": "/images/reczz28gjqQTYiC2_aim.webp",
       "aimImages": [
-        "/images/reczz28gjqQTYiC2_aim.webp"
+        "/images/reczz28gjqQTYiC2_aim.webp",
+        "/images/reczz28gjqQTYiC2_aim2.webp"
       ],
       "stanceNote": "抵住黑线",
       "aimNote": "瞄准瞄点所在的斜线，不用很精确，在框内斜线上即可，容错高",
@@ -466,7 +482,8 @@
       "stanceImage": "/images/reczz28gjwxqmR9z_stance.webp",
       "aimImage": "/images/reczz28gjwxqmR9z_aim.webp",
       "aimImages": [
-        "/images/reczz28gjwxqmR9z_aim.webp"
+        "/images/reczz28gjwxqmR9z_aim.webp",
+        "/images/reczz28gjwxqmR9z_aim2.webp"
       ],
       "stanceNote": "抵住喷泉",
       "aimNote": "Q技能指示器中点对准太阳能板左上角，直接释放",
@@ -484,7 +501,8 @@
       "stanceImage": "/images/reczz28gjzmxfriY_stance.webp",
       "aimImage": "/images/reczz28gjzmxfriY_aim.webp",
       "aimImages": [
-        "/images/reczz28gjzmxfriY_aim.webp"
+        "/images/reczz28gjzmxfriY_aim.webp",
+        "/images/reczz28gjzmxfriY_aim2.webp"
       ],
       "stanceNote": "抵住壁龛右侧，不用很精确",
       "aimNote": "瞄准铁皮左下角，直接释放",
@@ -502,7 +520,8 @@
       "stanceImage": "/images/reczz28gk3N9b9zw_stance.webp",
       "aimImage": "/images/reczz28gk3N9b9zw_aim.webp",
       "aimImages": [
-        "/images/reczz28gk3N9b9zw_aim.webp"
+        "/images/reczz28gk3N9b9zw_aim.webp",
+        "/images/reczz28gk3N9b9zw_aim2.webp"
       ],
       "stanceNote": "抵住中间这块墙",
       "aimNote": "瞄准最上方的小圆圈，直接释放",
@@ -520,7 +539,8 @@
       "stanceImage": "/images/reczz28gk95WDWvR_stance.webp",
       "aimImage": "/images/reczz28gk95WDWvR_aim.webp",
       "aimImages": [
-        "/images/reczz28gk95WDWvR_aim.webp"
+        "/images/reczz28gk95WDWvR_aim.webp",
+        "/images/reczz28gk95WDWvR_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "生命值下方白线最左侧对准房顶石头右上角，直接释放",
@@ -538,7 +558,8 @@
       "stanceImage": "/images/reczz28hIuxRzARP_stance.webp",
       "aimImage": "/images/reczz28hIuxRzARP_aim.webp",
       "aimImages": [
-        "/images/reczz28hIuxRzARP_aim.webp"
+        "/images/reczz28hIuxRzARP_aim.webp",
+        "/images/reczz28hIuxRzARP_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "【跳投】砖缝中间位置，跳投！！",
@@ -556,7 +577,8 @@
       "stanceImage": "/images/reczz28hIvWMPdwq_stance.webp",
       "aimImage": "/images/reczz28hIvWMPdwq_aim.webp",
       "aimImages": [
-        "/images/reczz28hIvWMPdwq_aim.webp"
+        "/images/reczz28hIvWMPdwq_aim.webp",
+        "/images/reczz28hIvWMPdwq_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "Q技能火焰尖尖对准，直接释放",
@@ -574,7 +596,8 @@
       "stanceImage": "/images/reczz28hIvWwEngl_stance.webp",
       "aimImage": "/images/reczz28hIvWwEngl_aim.webp",
       "aimImages": [
-        "/images/reczz28hIvWwEngl_aim.webp"
+        "/images/reczz28hIvWwEngl_aim.webp",
+        "/images/reczz28hIvWwEngl_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "Q技能火焰尖尖对准，直接释放",
@@ -592,7 +615,8 @@
       "stanceImage": "/images/reczz28hIvXSc23O_stance.webp",
       "aimImage": "/images/reczz28hIvXSc23O_aim.webp",
       "aimImages": [
-        "/images/reczz28hIvXSc23O_aim.webp"
+        "/images/reczz28hIvXSc23O_aim.webp",
+        "/images/reczz28hIvXSc23O_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "瞄准窗户与箱子的交界点，直接释放",
@@ -610,7 +634,8 @@
       "stanceImage": "/images/reczz28hJ9N8tsCN_stance.webp",
       "aimImage": "/images/reczz28hJ9N8tsCN_aim.webp",
       "aimImages": [
-        "/images/reczz28hJ9N8tsCN_aim.webp"
+        "/images/reczz28hJ9N8tsCN_aim.webp",
+        "/images/reczz28hJ9N8tsCN_aim2.webp"
       ],
       "stanceNote": "抵住小门中间",
       "aimNote": "Q和E技能中间的横线的左端对准，直接释放",
@@ -628,7 +653,8 @@
       "stanceImage": "/images/reczz28hJ9OYiIi2_stance.webp",
       "aimImage": "/images/reczz28hJ9OYiIi2_aim.webp",
       "aimImages": [
-        "/images/reczz28hJ9OYiIi2_aim.webp"
+        "/images/reczz28hJ9OYiIi2_aim.webp",
+        "/images/reczz28hJ9OYiIi2_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "Q技能指示器上的点对准屋檐上的凸点（游戏中很明显），直接释放",
@@ -646,7 +672,8 @@
       "stanceImage": "/images/reczz28hJ9PgBoEE_stance.webp",
       "aimImage": "/images/reczz28hJ9PgBoEE_aim.webp",
       "aimImages": [
-        "/images/reczz28hJ9PgBoEE_aim.webp"
+        "/images/reczz28hJ9PgBoEE_aim.webp",
+        "/images/reczz28hJ9PgBoEE_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "瞄准窗户，直接释放",
@@ -664,7 +691,8 @@
       "stanceImage": "/images/reczz28hJ9QEMW6Y_stance.webp",
       "aimImage": "/images/reczz28hJ9QEMW6Y_aim.webp",
       "aimImages": [
-        "/images/reczz28hJ9QEMW6Y_aim.webp"
+        "/images/reczz28hJ9QEMW6Y_aim.webp",
+        "/images/reczz28hJ9QEMW6Y_aim2.webp"
       ],
       "stanceNote": "框内区域均可，容错很高",
       "aimNote": "瞄准砖缝，直接释放",
@@ -682,7 +710,8 @@
       "stanceImage": "/images/reczz28hJM908gq9_stance.webp",
       "aimImage": "/images/reczz28hJM908gq9_aim.webp",
       "aimImages": [
-        "/images/reczz28hJM908gq9_aim.webp"
+        "/images/reczz28hJM908gq9_aim.webp",
+        "/images/reczz28hJM908gq9_aim2.webp"
       ],
       "stanceNote": "抵住木条",
       "aimNote": "瞄准瞄点，直接释放",
@@ -700,7 +729,8 @@
       "stanceImage": "/images/reczz28hJM9bSzIz_stance.webp",
       "aimImage": "/images/reczz28hJM9bSzIz_aim.webp",
       "aimImages": [
-        "/images/reczz28hJM9bSzIz_aim.webp"
+        "/images/reczz28hJM9bSzIz_aim.webp",
+        "/images/reczz28hJM9bSzIz_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "护甲的右上角对准屋檐的右上角，直接释放",
@@ -737,7 +767,8 @@
       "stanceImage": "/images/reczz28hJMAuY5KN_stance.webp",
       "aimImage": "/images/reczz28hJMAuY5KN_aim.webp",
       "aimImages": [
-        "/images/reczz28hJMAuY5KN_aim.webp"
+        "/images/reczz28hJMAuY5KN_aim.webp",
+        "/images/reczz28hJMAuY5KN_aim2.webp"
       ],
       "stanceNote": "抵住右边门框",
       "aimNote": "Q技能火焰尖尖对准阀门中间",
@@ -755,7 +786,8 @@
       "stanceImage": "/images/reczz28hJMBXnfh8_stance.webp",
       "aimImage": "/images/reczz28hJMBXnfh8_aim.webp",
       "aimImages": [
-        "/images/reczz28hJMBXnfh8_aim.webp"
+        "/images/reczz28hJMBXnfh8_aim.webp",
+        "/images/reczz28hJMBXnfh8_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "Q技能指示器左端对准晶刺尖端",
@@ -773,7 +805,8 @@
       "stanceImage": "/images/reczz28hJMCFiECT_stance.webp",
       "aimImage": "/images/reczz28hJMCFiECT_aim.webp",
       "aimImages": [
-        "/images/reczz28hJMCFiECT_aim.webp"
+        "/images/reczz28hJMCFiECT_aim.webp",
+        "/images/reczz28hJMCFiECT_aim2.webp"
       ],
       "stanceNote": "抵住角落，蹲下",
       "aimNote": "【蹲下】，瞄准木框与地板交界的右下角，直接释放",
@@ -810,7 +843,8 @@
       "stanceImage": "/images/reczz28hJvqm1aof_stance.webp",
       "aimImage": "/images/reczz28hJvqm1aof_aim.webp",
       "aimImages": [
-        "/images/reczz28hJvqm1aof_aim.webp"
+        "/images/reczz28hJvqm1aof_aim.webp",
+        "/images/reczz28hJvqm1aof_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "Q技能火焰尖尖对准字母H的横杠中间",
@@ -828,7 +862,8 @@
       "stanceImage": "/images/reczz28hJzIQfpLu_stance.webp",
       "aimImage": "/images/reczz28hJzIQfpLu_aim.webp",
       "aimImages": [
-        "/images/reczz28hJzIQfpLu_aim.webp"
+        "/images/reczz28hJzIQfpLu_aim.webp",
+        "/images/reczz28hJzIQfpLu_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "E技能图标左侧小点对准屋檐夹角",
@@ -846,7 +881,8 @@
       "stanceImage": "/images/reczz28hJzJ6bATT_stance.webp",
       "aimImage": "/images/reczz28hJzJ6bATT_aim.webp",
       "aimImages": [
-        "/images/reczz28hJzJ6bATT_aim.webp"
+        "/images/reczz28hJzJ6bATT_aim.webp",
+        "/images/reczz28hJzJ6bATT_aim2.webp"
       ],
       "stanceNote": "抵住角落",
       "aimNote": "E技能图标左侧小点对准晶刺尖端",
