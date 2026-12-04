@@ -7,11 +7,18 @@ const props = defineProps({
   alt: { type: String, default: '' },
   // Tailwind aspect class, e.g. 'aspect-video' / 'aspect-square' / 'aspect-[4/3]'
   aspect: { type: String, default: 'aspect-video' },
+  // cover 铺满裁切；contain 完整显示（用于用户自带的细节截图，避免被裁掉）
+  fit: { type: String, default: 'cover' },
   clickable: { type: Boolean, default: false },
   placeholderText: { type: String, default: '暂无图片' }
 })
 const emit = defineEmits(['click'])
 const url = computed(() => imageUrl(props.src))
+const imgClass = computed(() =>
+  props.fit === 'contain'
+    ? 'h-full w-full object-contain'
+    : 'h-full w-full object-cover transition duration-300 group-hover:scale-105'
+)
 </script>
 
 <template>
@@ -25,7 +32,7 @@ const url = computed(() => imageUrl(props.src))
       :src="url"
       :alt="alt"
       loading="lazy"
-      class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+      :class="imgClass"
     />
     <div
       v-else

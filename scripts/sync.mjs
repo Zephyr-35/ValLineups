@@ -188,6 +188,20 @@ function queueImage(row, field, type, id, tableId) {
 
 let downloadedCount = 0
 
+// 多附件字段（瞄点图可能一次放好几张）：按顺序落成 id_aim、id_aim2、id_aim3…
+function queueImages(row, field, type, id, tableId) {
+  const list = Array.isArray(row[field]) ? row[field] : []
+  const paths = []
+  list.forEach((att, i) => {
+    const token = att?.file_token
+    if (!token) return
+    const base = i === 0 ? `${id}_${type}` : `${id}_${type}${i + 1}`
+    downloads.push({ token, base, ext: extOf(att.name), recordId: row.record_id, tableId })
+    paths.push(`/images/${base}.webp`)
+  })
+  return paths
+}
+
 function fileSize(p) {
   try { return statSync(p).size } catch { return 0 }
 }
@@ -245,9 +259,16 @@ async function downloadImage({ token, base, ext, recordId, tableId }) {
 
 // 修正图片字段：若 webp 没生成成功，回退到原扩展名路径
 function fixImagePath(base, ext) {
-  if (fileSize(join(IMG_DIR, `${base}.webp`)) > 0) return `/images/${base}.webp`
-  if (fileSize(join(IMG_DIR, `${base}${ext}`)) > 0) return `/images/${base}${ext}`
+  const cands = ['.webp', ext, '.png', '.jpg', '.jpeg', '.gif']
+  for (const e of cands) {
+    if (e && fileSize(join(IMG_DIR, `${base}${e}`)) > 0) return `/images/${base}${e}`
+  }
   return null
+}
+
+// 多附件字段的每个下标对应一个落盘名，和 queueImages 保持同一套命名
+function imageBase(id, type, i) {
+  return i === 0 ? `${id}_${type}` : `${id}_${type}${i + 1}`
 }
 
 // ---------- 构建输出 ----------
@@ -290,6 +311,8 @@ for (const r of pointRows) {
     skipped.push(r.record_id)
     continue
   }
+  // 瞄点图允许一张点位挂多张，按飞书里的顺序排
+  const aimPaths = queueImages(r, '瞄点图', 'aim', r.record_id, T_POINT)
   points.push({
     id: r.record_id,
     name: r['点位名称'] || '',
@@ -300,7 +323,8 @@ for (const r of pointRows) {
     skill: r['技能名称'] || null,
     effectImage: queueImage(r, '效果图', 'effect', r.record_id, T_POINT),
     stanceImage: queueImage(r, '站位图', 'stance', r.record_id, T_POINT),
-    aimImage: queueImage(r, '瞄点图', 'aim', r.record_id, T_POINT),
+    aimImage: aimPaths[0] || null, // 兼容旧字段：第一张
+    aimImages: aimPaths, // 全部瞄点图
     stanceNote: r['站位说明'] || null,
     aimNote: r['瞄点说明'] || null,
     note: r['备注'] || null
@@ -319,7 +343,10 @@ for (const a of agents) if (a.coverImage) a.coverImage = fixImagePath(`${a.id}_a
 for (const p of points) {
   if (p.effectImage) p.effectImage = fixImagePath(`${p.id}_effect`, '.png') || p.effectImage
   if (p.stanceImage) p.stanceImage = fixImagePath(`${p.id}_stance`, '.png') || p.stanceImage
-  if (p.aimImage) p.aimImage = fixImagePath(`${p.id}_aim`, '.png') || p.aimImage
+  if (Array.isArray(p.aimImages) && p.aimImages.length) {
+    p.aimImages = p.aimImages.map((src, i) => fixImagePath(imageBase(p.id, 'aim', i), '.png') || src)
+    p.aimImage = p.aimImages[0]
+  }
 }
 
 if (skipped.length) console.warn(`跳过 ${skipped.length} 条缺失关联的点位：${skipped.join(', ')}`)

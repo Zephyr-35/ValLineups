@@ -52,14 +52,45 @@ function backToList() {
 }
 
 // 每张图自带一条说明：效果图没有，站位图贴站位说明，瞄点图贴瞄点说明
-const blocks = [
-  { title: '效果图', key: 'effectImage', noteKey: '' },
-  { title: '站位图', key: 'stanceImage', noteKey: 'stanceNote' },
-  { title: '瞄点图', key: 'aimImage', noteKey: 'aimNote' }
+const secondaryBlocks = [
+  { title: '效果图', key: 'effectImage' },
+  { title: '站位图', key: 'stanceImage' }
 ]
 
-const aimBlock = blocks[2]
-const secondaryBlocks = blocks.slice(0, 2)
+// 瞄点图可能一张点位挂多张：统一按顺序竖排，不并排
+const aimImages = computed(() => {
+  const p = point.value
+  if (!p) return []
+  if (Array.isArray(p.aimImages) && p.aimImages.length) return p.aimImages.filter(Boolean)
+  return p.aimImage ? [p.aimImage] : []
+})
+
+// 只有非空图片进入灯箱轮播
+const images = computed(() => {
+  const p = point.value
+  if (!p) return []
+  const list = secondaryBlocks
+    .filter((b) => p[b.key])
+    .map((b) => ({ title: b.title, src: p[b.key] }))
+  for (const src of aimImages.value) list.push({ title: '瞄点图', src })
+  return list
+})
+
+const lbIndex = ref(0)
+const lbOpen = ref(false)
+
+function openSrc(src) {
+  const i = images.value.findIndex((x) => x.src === src)
+  if (i >= 0) {
+    lbIndex.value = i
+    lbOpen.value = true
+  }
+}
+
+function noteOf(block) {
+  const p = point.value
+  return p ? p[block.key] || '' : ''
+}
 
 // 区域色统一取自 src/config/areas.js，和列表页筛选卡是同一份色值。
 // 标签仍是「淡底 + 同色文字 + 细描边」的轻量做法，不用实色块压住标题。
@@ -73,30 +104,6 @@ const areaTagStyle = computed(() => ({
 const areaBarStyle = computed(() => ({
   background: `rgba(${areaRgbVal.value},0.85)`
 }))
-
-// 只有非空图片进入灯箱轮播
-const images = computed(() => {
-  const p = point.value
-  if (!p) return []
-  return blocks.filter((b) => p[b.key]).map((b) => ({ title: b.title, src: p[b.key] }))
-})
-
-const lbIndex = ref(0)
-const lbOpen = ref(false)
-
-function openBlock(block) {
-  const src = point.value?.[block.key]
-  const i = images.value.findIndex((x) => x.src === src)
-  if (i >= 0) {
-    lbIndex.value = i
-    lbOpen.value = true
-  }
-}
-
-function noteOf(block) {
-  const p = point.value
-  return block.noteKey && p ? p[block.noteKey] || '' : ''
-}
 
 // 浮层打开时锁住底页滚动，关掉后恢复，列表看起来完全没动过
 const scroller = ref(null)
@@ -262,7 +269,7 @@ function onKey(e) {
                     :placeholder-text="`暂无${b.title}`"
                     aspect="aspect-video"
                     :clickable="!!point[b.key]"
-                    @click="openBlock(b)"
+                    @click="openSrc(point[b.key])"
                   />
                   <PointNote :text="noteOf(b)" variant="pill" />
                 </div>
@@ -271,23 +278,36 @@ function onKey(e) {
 
             <div>
               <div class="mb-1 flex items-baseline gap-2 text-[10px] text-valmuted sm:mb-1.5 sm:text-sm">
-                <span>{{ aimBlock.title }}</span>
+                <span>瞄点图</span>
                 <span
-                  v-if="point[aimBlock.key]"
+                  v-if="aimImages.length"
                   class="text-[9px] text-valmuted opacity-70 sm:text-[11px]"
                   >点击可放大查看</span
                 >
               </div>
-              <div class="relative">
-                <ImageBlock
-                  :src="point[aimBlock.key]"
-                  :alt="aimBlock.title"
-                  :placeholder-text="`暂无${aimBlock.title}`"
-                  aspect="aspect-video"
-                  :clickable="!!point[aimBlock.key]"
-                  @click="openBlock(aimBlock)"
-                />
-                <PointNote :text="noteOf(aimBlock)" variant="pill" />
+              <!-- 瞄点图可以有多张：一张一行竖排，不并排 -->
+              <div class="space-y-2.5 sm:space-y-3">
+                <div v-for="(src, i) in aimImages" :key="i" class="relative">
+                  <ImageBlock
+                    :src="src"
+                    :alt="`瞄点图 ${i + 1}`"
+                    placeholder-text="暂无瞄点图"
+                    aspect="aspect-video"
+                    :fit="i === 0 ? 'cover' : 'contain'"
+                    :clickable="true"
+                    @click="openSrc(src)"
+                  />
+                  <PointNote v-if="i === 0" :text="point.aimNote || ''" variant="pill" />
+                </div>
+                <div v-if="!aimImages.length">
+                  <ImageBlock
+                    :src="''"
+                    alt="瞄点图"
+                    placeholder-text="暂无瞄点图"
+                    aspect="aspect-video"
+                    :clickable="false"
+                  />
+                </div>
               </div>
             </div>
           </div>
